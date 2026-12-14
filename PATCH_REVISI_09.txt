@@ -1,0 +1,13 @@
+JELITA REVISI 10 — PATCH
+
+Salin file/folder berikut ke folder proyek JELITA yang sedang digunakan, lalu izinkan Replace:
+- index.html
+- js/script.js
+
+Perubahan:
+- Tombol “Lihat lokasi di WebGIS” tetap berada di halaman StoryMap yang sama, menggulir ke sesi Peta, lalu memuat WebGIS tertanam dengan destinasi terpilih. Tidak membuka tab baru.
+- Teks samping pembuka “JAKARTA PUSAT — Ruang yang menyimpan waktu” dihapus.
+- Tautan pembuka peta di tab baru pada sesi Peta dihapus.
+
+Folder webgis tidak perlu diganti karena dukungan parameter destination sudah tersedia pada WebGIS Revisi 09.
+Setelah mengganti file, buka kembali index.html dan tekan Ctrl+F5.

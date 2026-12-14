@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#38271f">
+  <title>Peta Interaktif — JELITA</title>
+  <style>
+    *{box-sizing:border-box}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f2ebdd}
+    iframe{display:block;width:100%;height:100%;border:0;background:#e9eff2}
+  </style>
+</head>
+<body>
+  <iframe id="jelita-map" title="WebGIS JELITA — Peta Jejak Sejarah Jakarta Pusat" allow="geolocation" loading="eager"></iframe>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const mapUrl = new URL("webgis/index.html", window.location.href);
+    mapUrl.searchParams.set("embed", "1");
+    mapUrl.searchParams.set("page", "2");
+    ["destination", "returnTo", "placeKey"].forEach((key) => {
+      const value = params.get(key);
+      if (value) mapUrl.searchParams.set(key, value);
+    });
+    document.getElementById("jelita-map").src = mapUrl.href;
+  </script>
+</body>
+</html>

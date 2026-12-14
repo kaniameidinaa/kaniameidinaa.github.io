@@ -1,0 +1,1773 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JELITA — Jelajah Lintas Sejarah Ibu Kota</title>
+
+<link rel="stylesheet" href="css/leaflet.css">
+<script src="js/leaflet.js"></script>
+
+<!-- Data spasial hasil ekspor QGIS -->
+<script src="data/BatasAdm_3.js"></script>
+<script src="data/Jalan_4.js"></script>
+<script src="data/JalurMRT_5.js"></script>
+<script src="data/JalurKereta_6.js"></script>
+<script src="data/StasiunMRT_7.js"></script>
+<script src="data/Transjakarta_8.js"></script>
+<script src="data/StasiunKRL_9.js"></script>
+<script src="data/DestinasiSejarah.js"></script>
+
+<style>
+*{box-sizing:border-box}
+:root{
+ --navy:#183b56;
+ --blue:#326fe0;
+ --teal:#147b80;
+ --teal-light:#e7f4f2;
+ --ink:#263d50;
+ --muted:#708292;
+ --line:#e3eaf0;
+ --surface:#fff;
+ --page:#f4f7fa;
+}
+html,body{height:100%;margin:0}
+body{font-family:Inter,Roboto,Arial,sans-serif;color:var(--ink)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #76b9f5;outline-offset:2px}
+
+/* ================= BERANDA ================= */
+#landing{
+ position:fixed;inset:0;z-index:5000;overflow:auto;
+ background:var(--page)
+}
+.navbar{
+ display:flex;align-items:center;gap:14px;padding:16px 4%;
+ background:white;border-bottom:1px solid var(--line)
+}
+.brand-icon{
+ width:48px;height:48px;display:grid;place-items:center;flex-shrink:0;
+ border-radius:15px;background:linear-gradient(145deg,#326fe0,#147b80);color:white;
+ box-shadow:0 5px 14px #326fe033
+}
+.brand-icon svg{width:34px;height:34px;display:block}
+.brand-text{min-width:0}
+.brand-text b{display:block;font-size:19px;line-height:1.35;color:var(--navy)}
+.brand-text small{display:block;color:var(--muted);font-size:13px;line-height:1.5;margin-top:4px}
+.nav-label{
+ margin-left:auto;padding:10px 15px;border-radius:12px;flex-shrink:0;
+ background:#edf3ff;color:#285fca;font-size:13px;font-weight:800
+}
+.hero{
+ padding:55px 6%;display:grid;grid-template-columns:1.1fr .9fr;
+ gap:44px;align-items:center;background:linear-gradient(120deg,#f6f8fb,#e8f4f3)
+}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:1px;color:var(--teal)}
+.hero h1{
+ font-size:clamp(32px,4vw,52px);line-height:1.16;
+ letter-spacing:-1px;color:var(--navy);margin:17px 0
+}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p{font-size:16px;line-height:1.8;color:#607485;max-width:680px}
+.primary-btn{
+ border:0;border-radius:11px;padding:14px 21px;background:var(--blue);
+ color:white;font-weight:800;font-size:15px;box-shadow:0 7px 18px #326fe025
+}
+.primary-btn:hover{background:#2459bd}
+.hero-note{font-size:13px;color:var(--muted);margin-left:10px}
+.preview{
+ padding:14px;background:white;border:1px solid var(--line);
+ border-radius:20px;box-shadow:0 20px 55px #183b5615
+}
+.preview-head{display:flex;justify-content:space-between;gap:8px;align-items:center;
+ padding:8px 5px 13px;font-size:12px;font-weight:800;color:var(--navy)}
+.preview-map{
+ height:270px;border-radius:14px;position:relative;overflow:hidden;
+ background-color:#eaf1ed;
+ background-image:
+ linear-gradient(28deg,transparent 46%,white 47%,white 49%,transparent 50%),
+ linear-gradient(115deg,transparent 46%,white 47%,white 49%,transparent 50%),
+ repeating-linear-gradient(0deg,transparent 0 36px,#ffffffa8 37px 39px),
+ repeating-linear-gradient(90deg,transparent 0 48px,#ffffffa8 49px 51px)
+}
+.preview-route{position:absolute;height:4px;border-radius:10px}
+.preview-route.a{width:100%;top:55%;left:-4%;background:#2476b9;transform:rotate(-20deg)}
+.preview-route.b{width:90%;top:30%;left:12%;background:#209875;transform:rotate(28deg)}
+.preview-pin{
+ position:absolute;width:30px;height:30px;display:grid;place-items:center;
+ border:2px solid white;border-radius:50%;background:white;
+ box-shadow:0 3px 10px #183b5630;font-size:16px
+}
+.p1{left:20%;top:22%}.p2{left:48%;top:49%}.p3{left:72%;top:27%}
+.p4{left:68%;top:69%}.p5{left:29%;top:69%}
+.preview-caption{position:absolute;bottom:12px;left:12px;background:white;
+ padding:9px 12px;border-radius:9px;font-size:12px;font-weight:700}
+.section{padding:45px 6%}
+.section.white{background:white}
+.section.grey{background:var(--page)}
+.section h2{font-size:clamp(25px,3vw,34px);color:var(--navy);margin:8px 0 12px}
+.section-intro{font-size:16px;line-height:1.75;color:var(--muted);max-width:800px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:25px}
+.feature-card{padding:22px;border:1px solid var(--line);border-radius:16px;background:white}
+.feature-emoji{width:45px;height:45px;display:grid;place-items:center;
+ border-radius:14px;background:var(--teal-light);font-size:23px}
+.feature-card h3{font-size:18px;color:var(--navy);margin:15px 0 8px}
+.feature-card p{font-size:15px;line-height:1.7;color:var(--muted);margin:0}
+.destinations{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.destination-card{display:flex;align-items:center;gap:12px;padding:15px;background:white;
+ border:1px solid var(--line);border-radius:13px}
+.destination-card .emoji{width:42px;height:42px;display:grid;place-items:center;
+ background:#edf5f4;border-radius:12px;font-size:22px;flex-shrink:0}
+.destination-card b{display:block;color:var(--navy);font-size:15px;line-height:1.4}
+.destination-card small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.step{border-left:3px solid #b9deda;padding:4px 0 4px 16px}
+.step b{font-size:15px;color:var(--teal)}
+.step p{font-size:14px;line-height:1.7;color:var(--muted)}
+.footer{padding:22px 6%;background:var(--navy);color:#d7e3ea;font-size:13px;line-height:1.7}
+
+/* ================= HALAMAN PETA ================= */
+#mapPage{display:none;position:fixed;inset:0;background:#edf2f5}
+#map{position:absolute;inset:0;width:100%;height:100%;background:#e9eff2}
+
+/* Header lengkap seperti dashboard WebGIS */
+.map-header{
+ position:absolute;z-index:1200;top:8px;left:8px;right:8px;
+ min-height:82px;padding:12px 18px;display:flex;align-items:center;gap:15px;
+ background:#fffffffa;border:1px solid #e0e8ee;border-radius:15px;
+ box-shadow:0 4px 18px #183b5618;backdrop-filter:blur(12px)
+}
+.map-brand-icon{
+ display:grid;place-items:center;flex-shrink:0;width:46px;height:46px;
+ border-radius:14px;background:linear-gradient(145deg,#326fe0,#147b80);color:white;
+ box-shadow:0 4px 12px #326fe033
+}
+.map-brand-icon svg{width:33px;height:33px;display:block}
+.map-heading{flex:1;min-width:180px}
+.map-heading b{display:block;color:var(--navy);font-size:18px;line-height:1.35}
+.map-heading small{display:block;color:var(--muted);font-size:13px;line-height:1.45;margin-top:4px}
+.back-btn{
+ border:1px solid #dce7f6;border-radius:11px;padding:11px 13px;
+ background:#edf3ff;color:#285fca;font-weight:800;white-space:nowrap
+}
+.search-tools{display:flex;align-items:center;gap:7px}
+.search-tools input{
+ width:220px;max-width:25vw;padding:11px 12px;border-radius:10px;
+ border:1px solid #dbe5ec;background:#f9fbfc;outline-color:var(--teal);font-size:13px
+}
+.action-btn{
+ border:0;border-radius:10px;padding:11px 12px;
+ background:var(--blue);color:white;font-weight:800;white-space:nowrap;font-size:13px
+}
+.action-btn.secondary{background:#e8f3f3;color:#17656a}
+.action-btn.dark{background:var(--navy);color:white}
+
+/* Sidebar kiri: navigasi dan filter periode sejarah */
+.tourism-sidebar{
+ position:absolute;z-index:1150;top:105px;left:12px;bottom:12px;width:252px;
+ overflow:auto;padding:16px;background:#fff;border:1px solid #e0e8ee;border-radius:17px;
+ box-shadow:0 5px 22px #183b561a;backdrop-filter:blur(12px)
+}
+.sidebar-brand{font-size:14px;font-weight:900;color:var(--navy);margin:0 0 12px}
+.sidebar-nav{display:flex;flex-direction:column;gap:5px;margin-bottom:16px}
+.sidebar-nav a{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;color:#3c5264;text-decoration:none;font-size:13px;font-weight:750}
+.sidebar-nav a.active,.sidebar-nav a:hover{background:#eaf1ff;color:#245ec9}
+.sidebar-divider{border:0;border-top:1px solid var(--line);margin:12px 0}
+.sidebar-category-title{font-size:14px;font-weight:900;color:var(--navy);margin:0 0 5px}
+.sidebar-hint{font-size:11px;line-height:1.45;color:#718293;margin:0 0 10px}
+.category-item{display:flex;align-items:center;gap:9px;padding:10px 9px;margin:4px 0;border-radius:10px;background:#f7f9fc;color:#344b60;font-size:12px;font-weight:750;cursor:pointer;border:1px solid #edf1f6;transition:background .15s,border-color .15s}
+.category-item:hover{background:#edf3ff;border-color:#d9e5fa}
+.category-group{margin:3px 0}
+.category-group summary{list-style:none;cursor:pointer;position:relative;padding-right:36px!important;min-height:44px}
+.category-group summary::-webkit-details-marker{display:none}
+.category-group summary>span:nth-child(2){flex:1;min-width:0;white-space:normal;line-height:1.25;padding-right:3px}
+.category-group summary:after{content:"▸";position:absolute;right:12px;top:50%;transform:translateY(-50%);z-index:2;color:#6b7f92;font-size:12px;background:#f5eee3;padding-left:4px;line-height:1}
+.category-group[open] summary:after{content:"▾"}
+.destination-sublist{margin:0 0 7px 18px;padding:3px 0 3px 10px;border-left:2px solid #dce7f6}
+.destination-item{display:block;width:100%;text-align:left;padding:8px 9px;margin:3px 0;border:0;border-radius:8px;background:transparent;color:#536578;font-size:11px;line-height:1.35;cursor:pointer}
+.destination-item:hover{color:#245ec9;background:#edf3ff}
+.destination-empty{font-size:11px;color:#8795a4;padding:5px 4px}
+.category-emoji{width:23px;text-align:center;font-size:15px}
+
+/* Panel kanan */
+.panel{
+ position:absolute;z-index:1100;top:105px;right:12px;width:285px;
+ max-height:calc(100% - 220px);overflow:auto;padding:17px;
+ background:#fffffffa;border:1px solid #e0e8ee;border-radius:17px;
+ box-shadow:0 5px 22px #183b561a;backdrop-filter:blur(12px)
+}
+.panel h3{margin:0 0 13px;color:var(--navy);font-size:16px}
+.panel-divider{border:0;border-top:1px solid var(--line);margin:15px 0}
+.layer-item{
+ display:flex;align-items:center;gap:10px;padding:8px 0;
+ font-size:13px;color:#3c5264;cursor:pointer
+}
+/* Layer modern: switch, bukan checkbox standar */
+.layer-item input{
+ appearance:none;-webkit-appearance:none;position:relative;flex-shrink:0;
+ width:38px;height:22px;margin:0 2px 0 0;border-radius:99px;
+ background:#cbd5df;border:1px solid #c1ccd7;transition:background .18s ease;
+ cursor:pointer
+}
+.layer-item input::before{
+ content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;
+ border-radius:50%;background:#fff;box-shadow:0 1px 3px #0002;transition:transform .18s ease
+}
+.layer-item input:checked{background:var(--blue);border-color:var(--blue)}
+.layer-item input:checked::before{transform:translateX(16px)}
+.layer-item{padding:8px 9px;border-radius:10px;margin:2px 0;background:#f7f9fc;border:1px solid #edf1f6}
+.layer-item:hover{background:#eef4ff}
+.layer-symbol{width:25px;text-align:center}
+.layer-group-label{margin:9px 0 5px;font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:900;color:#8091a0}
+.basemap-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.basemap-card{display:block;position:relative;cursor:pointer;min-width:0}
+.basemap-card input{position:absolute;opacity:0;pointer-events:none}
+.basemap-preview{height:76px;border:2px solid transparent;border-radius:10px;overflow:hidden;position:relative;background:#eaf0f4}
+.basemap-mini-map{height:100%;width:100%;background:#eaf0f4}
+.basemap-mini-map .leaflet-control-attribution,.basemap-mini-map .leaflet-control-zoom{display:none!important}
+.basemap-mini-map .leaflet-pane{pointer-events:none}
+.basemap-card input:checked + .basemap-preview{border-color:var(--blue);box-shadow:0 0 0 2px #326fe01a}
+.basemap-name{display:flex;align-items:center;gap:5px;margin-top:6px;font-size:12px;font-weight:700;color:#435a6d}
+.basemap-name::before{content:"";width:13px;height:13px;border:1px solid #cbd5df;border-radius:50%;flex-shrink:0}
+.basemap-card input:checked ~ .basemap-name::before{border:4px solid var(--blue)}
+.layer-symbol{display:inline-block;width:25px;flex-shrink:0}
+.basemap-option{display:flex;align-items:center;gap:9px;padding:7px 0;font-size:13px}
+.basemap-option input{accent-color:var(--blue)}
+.panel-action{display:flex;gap:8px}
+.panel-action button{flex:1;white-space:normal;line-height:1.4}
+
+/* Kontrol peta kiri, tidak menumpuk dengan header */
+.map-tools{
+ position:absolute;z-index:1050;top:112px;left:278px;
+ display:flex;flex-direction:column;gap:8px
+}
+.map-tool{
+ width:43px;height:43px;display:grid;place-items:center;
+ background:#fff;border:1px solid #e0e8ee;border-radius:12px;
+ box-shadow:0 3px 12px #183b561c;color:var(--navy);
+ font-size:21px;font-weight:800
+}
+.map-tool:hover{background:#edf3ff;color:var(--blue)}
+.map-tool.active{background:#dce9ff;color:#2058c5}
+.map-tool small{font-size:10px}
+
+/* Legenda lengkap */
+.legend-panel{
+ position:absolute;z-index:1000;bottom:48px;left:12px;
+ max-width:255px;max-height:37vh;overflow:auto;
+ padding:13px 16px;background:#fffffffa;border:1px solid #e0e8ee;
+ border-radius:14px;box-shadow:0 5px 20px #183b5618;backdrop-filter:blur(12px)
+}
+.legend-panel b{display:block;font-size:14px;color:var(--navy);margin-bottom:7px}
+.legend-row{display:flex;align-items:center;gap:9px;font-size:12px;line-height:1.8}
+.legend-emoji{width:23px;text-align:center;font-size:15px;flex-shrink:0}
+.legend-line{width:28px;height:0;border-top:4px solid #333;flex-shrink:0}
+.legend-line.krl{border-top:4px solid #E32636}
+.legend-line.mrt{border-top:4px solid #1769E0}
+.legend-boundary{width:28px;height:13px;border:1.5px dashed #647b8c;background:#dce7ed55}
+
+/* Panel hasil pencarian dan akses */
+.result-panel{
+ display:none;position:absolute;z-index:1300;top:105px;left:330px;
+ width:min(330px,calc(100% - 445px));max-height:min(30vh,calc(100vh - 105px - 37vh - 24px));overflow:auto;
+ padding:15px;background:#fff;border:1px solid var(--line);
+ border-radius:15px;box-shadow:0 8px 28px #183b5622
+}
+.result-panel h3{margin:0 0 10px;font-size:18px;color:var(--navy);padding-right:65px}
+.result-panel p{font-size:13px;line-height:1.65;color:var(--muted)}
+.result-panel .close{
+ float:right;border:0;background:#edf2f5;border-radius:8px;padding:6px 9px
+}
+.near-item{padding:10px 0;border-bottom:1px solid var(--line)}
+.near-item b{display:block;font-size:13px;color:var(--navy)}
+.near-item small{display:block;margin-top:5px;color:var(--muted);font-size:12px;line-height:1.5}
+.route-button{
+ display:inline-block;text-decoration:none;background:var(--blue);color:white;
+ padding:10px 12px;border-radius:9px;font-weight:800;font-size:12px;margin-top:7px
+}
+
+/* Simbol titik lebih kecil */
+.custom-marker{
+ display:flex;align-items:center;justify-content:center;
+ width:21px;height:21px;border:1.5px solid white;border-radius:50%;
+ box-shadow:0 1px 4px #183b5630;font-size:11px;line-height:1;
+ transition:width .18s ease,height .18s ease,font-size .18s ease,transform .18s ease
+}
+.custom-marker.transport{border-radius:7px}
+.leaflet-marker-icon.selected-tourism-marker{z-index:10000!important}
+.leaflet-marker-icon.selected-tourism-marker .custom-marker{
+ transform:scale(2.05);transform-origin:center center;position:relative;
+ border:2px solid #fff;
+ box-shadow:0 0 0 3px #fff,0 0 0 7px #79543c88,0 4px 14px #38271f88;
+ z-index:10000
+}
+.leaflet-popup-content-wrapper{border-radius:10px}
+.leaflet-popup-content{
+ font-family:Inter,Roboto,Arial,sans-serif;font-size:12px;line-height:1.45;
+ min-width:175px;max-width:255px;margin:10px 12px
+}
+.leaflet-popup-content p{margin:5px 0}
+.popup-title{font-weight:800;color:var(--navy);font-size:15px;line-height:1.3;margin-bottom:4px}
+.popup-subtitle{font-size:11px;color:var(--teal);font-weight:800;text-transform:uppercase;letter-spacing:.3px;margin-bottom:6px}
+.popup-description{font-size:12px;line-height:1.5;color:#536979;margin:5px 0}
+.popup-details{margin-top:6px;border-top:1px solid #edf1f4;padding-top:5px}
+.popup-detail{display:grid;grid-template-columns:72px 1fr;gap:5px;padding:3px 0;font-size:11px}
+.popup-detail span:first-child{font-weight:700;color:#637887}
+.leaflet-control-attribution{font-size:10px!important}
+.leaflet-control-scale-line{border-color:#183b56!important;color:#183b56!important}
+.leaflet-control-measure{
+ border:1px solid #e0e8ee!important;border-radius:10px!important;
+ box-shadow:0 3px 12px #183b561c!important
+}
+
+@media(max-width:1050px){
+ .map-header{gap:9px;padding:10px}
+ .map-heading b{font-size:15px}
+ .map-heading small{font-size:11px}
+ .search-tools input{width:175px}
+ .action-btn{padding:10px;font-size:12px}
+ .panel{width:260px}
+}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr;padding:36px 6%;gap:25px}
+ .feature-grid{grid-template-columns:1fr}
+ .destinations{grid-template-columns:repeat(2,1fr)}
+ .steps{grid-template-columns:1fr}
+ .navbar{padding:12px 4%}
+ .brand-text b{font-size:15px}
+ .brand-text small{font-size:11px}
+ .nav-label{display:none}
+ .map-header{top:5px;left:5px;right:5px;flex-wrap:wrap;gap:7px;padding:9px}
+ .map-brand-icon{width:36px;height:36px;font-size:19px}
+ .map-heading{min-width:0}
+ .map-heading b{font-size:13px}
+ .map-heading small{font-size:10px}
+ .back-btn{padding:9px;font-size:11px}
+ .search-tools{width:100%;display:grid;grid-template-columns:1fr auto auto}
+ .search-tools input{width:100%;max-width:none;grid-column:1/4}
+ .search-tools .action-btn{font-size:11px;padding:9px 7px}
+ .tourism-sidebar{top:145px;left:7px;bottom:7px;width:205px;padding:10px}
+ .sidebar-nav a{font-size:11px;padding:8px}
+ .category-item{font-size:10px;padding:6px}
+ .map-tools{top:145px;left:220px;gap:6px}
+ .map-tool{width:37px;height:37px;font-size:18px}
+ .panel{top:145px;right:7px;width:220px;max-height:39vh;padding:11px}
+ .panel h3{font-size:13px}
+ .layer-item,.basemap-option{font-size:11px;padding:6px 0}
+ .legend-panel{bottom:34px;left:7px;max-width:175px;max-height:27vh;padding:9px}
+ .legend-row{font-size:10px;line-height:1.7}
+ .legend-panel b{font-size:12px}
+ .legend-emoji{font-size:12px;width:18px}
+ .legend-line{width:21px}
+ .result-panel{top:145px;left:268px;width:min(260px,calc(100% - 280px));max-height:min(25vh,calc(100vh - 145px - 27vh - 18px));padding:10px}
+ .result-panel h3{font-size:14px}
+ .result-panel p{font-size:11px}
+}
+@media(max-width:430px){
+ .brand-text b{font-size:12px}
+ .map-heading b{font-size:12px}
+ .map-brand-icon{display:none}
+ .back-btn{padding:8px}
+ .panel{width:175px;max-height:36vh}
+ .tourism-sidebar{width:174px}
+ .map-tools{top:145px;left:188px}
+ .result-panel{left:236px;width:calc(100% - 248px);max-width:240px;max-height:min(23vh,calc(100vh - 145px - 27vh - 18px))}
+ .destinations{grid-template-columns:1fr}
+ .hero h1{font-size:32px}
+ .hero p{font-size:15px}
+ .hero-note{display:block;margin:10px 0 0}
+}
+
+.access-distance-label{background:rgba(255,255,255,.96);border:1px solid #d1d5db;border-radius:5px;color:#1f2937;font-weight:600;font-size:11px;padding:3px 6px;box-shadow:0 1px 4px rgba(0,0,0,.18);white-space:nowrap}
+.access-distance-label:before{display:none}
+/* Mode peta tertanam: beranda asli tetap tersedia pada URL biasa. */
+body.embedded-map #landing {display:none;}
+body.embedded-map .back-btn {display:none;}
+body.embedded-map {--navy:#38271f;--blue:#79543c;--teal:#79543c;--teal-light:#f2ebdd;--ink:#38271f;--muted:#594b40;--line:#e4d7c4;}
+body.embedded-map .map-brand-icon {background:linear-gradient(145deg,#79543c,#38271f);}
+body.embedded-map .sidebar-nav a.active,body.embedded-map .sidebar-nav a:hover {background:#f2ebdd;color:#79543c;}
+body.embedded-map .action-btn.secondary {background:#f2ebdd;color:#594b40;}
+
+.period-symbol{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:50%;color:white;font-size:10px;font-weight:800;flex-shrink:0;border:1px solid white;box-shadow:0 0 0 1px #c8bba7}
+#mapPage .category-item{background:#f5eee3;color:#594b40;border-color:#e4d7c4}
+#mapPage .destination-item{color:#594b40}
+#mapPage .destination-item:hover{background:#f2ebdd;color:#79543c}
+
+:root{--navy:#38271f;--blue:#79543c;--teal:#79543c;--teal-light:#f2ebdd;--ink:#38271f;--muted:#594b40;--line:#e4d7c4}
+.brand-icon,.map-brand-icon{background:#38271f;box-shadow:none;border:1px solid #b08d57}
+.brand-icon svg,.map-brand-icon svg{width:42px;height:42px}
+.search-tools{position:relative}.search-options{position:absolute;top:calc(100% + 8px);left:0;right:0;max-height:280px;overflow:auto;background:#fff;border:1px solid #d8c5a5;border-radius:10px;box-shadow:0 8px 24px #38271f33;z-index:2000;padding:5px}.search-options[hidden]{display:none}.search-options button{display:block;width:100%;text-align:left;padding:10px;border:0;border-radius:6px;background:white;color:#38271f;font:inherit;font-size:13px;cursor:pointer}.search-options button:hover,.search-options button:focus{background:#f2ebdd}.search-empty{padding:12px;color:#594b40;font-size:13px}.popup-access{display:block;width:100%;margin-top:12px;padding:9px;border:0;border-radius:7px;background:#79543c;color:#fff;font-weight:700;cursor:pointer}
+
+/* Revisi 06: popup diberi ruang aman; panah popup tidak terpotong. */
+#map .leaflet-popup-pane{z-index:1185!important;pointer-events:none}
+#map .leaflet-popup-pane .leaflet-popup{pointer-events:auto}
+.leaflet-popup-tip-container{overflow:visible;z-index:1}
+.leaflet-popup-tip{box-shadow:0 2px 5px #38271f22}
+.leaflet-popup-content{overflow-wrap:anywhere}
+.leaflet-popup-content-wrapper{max-width:calc(100vw - 32px)}
+.leaflet-popup-scrolled{overflow-y:auto!important;overflow-x:hidden!important}
+.leaflet-popup.tourism-popup .leaflet-popup-content{overflow-wrap:anywhere}
+@media(max-width:850px){#map .leaflet-popup-pane{z-index:1185!important} #map{z-index:auto;}}
+
+/* JELITA mini-map preview: hanya basemap dan POI destinasi sejarah */
+body.preview-map{overflow:hidden!important;background:#e9eff2}
+body.preview-map #landing,
+body.preview-map .map-header,
+body.preview-map .tourism-sidebar,
+body.preview-map .map-tools,
+body.preview-map .panel,
+body.preview-map .result-panel,
+body.preview-map .legend-panel{display:none!important}
+body.preview-map .leaflet-control-zoom{display:block!important;z-index:800!important}
+body.preview-map #mapPage{display:block!important;position:fixed!important;inset:0!important}
+body.preview-map #map{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+body.preview-map .leaflet-control-attribution{font-size:8px!important}
+body.preview-map .leaflet-marker-icon.selected-tourism-marker .custom-marker{
+ transform:scale(2.15);box-shadow:0 0 0 3px #fff,0 0 0 7px #79543c99,0 4px 14px #38271f88
+}
+/* Halaman Peta JELITA (Page 02) menampilkan tombol kembali ke Landing Page */
+body.page-two .back-btn{display:inline-flex!important}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= BERANDA ================= -->
+<section id="landing">
+ <header class="navbar">
+  <div class="brand-icon"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#d8c5a5" stroke-width="1"/><path d="M24 4v5M24 39v5M4 24h5M39 24h5" stroke="#d8c5a5" stroke-width="1.5"/><path d="M24 10l13 9H11zM14 22h20M16 23v12M24 23v12M32 23v12M12 36h24M10 39h28" fill="none" stroke="#f2ebdd" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="16" r="2" fill="#c5a66a"/></svg></div>
+  <div class="brand-text">
+   <b>JELITA — Jelajah Lintas Sejarah Ibu Kota</b>
+   <small>Visualisasi destinasi bersejarah, halte TransJakarta, stasiun MRT dan KRL, serta jaringan transportasi umum.</small>
+  </div>
+  <span class="nav-label">PETA INTERAKTIF</span>
+ </header>
+
+ <section class="hero">
+  <div>
+   <div class="eyebrow">JELAJAH LINTAS SEJARAH IBU KOTA</div>
+   <h1>Menelusuri Jejak Sejarah Jakarta Pusat <em>dari masa kolonial hingga pascakemerdekaan</em></h1>
+   <p>
+   Jelajahi 15 destinasi bersejarah dari empat periode.
+   WebGIS ini membantu kamu melihat persebaran destinasi bersejarah di Jakarta Pusat
+   beserta lokasi halte TransJakarta, stasiun MRT, stasiun KRL, dan jaringan jalurnya.
+   Cari destinasi yang ingin dikunjungi, lalu lihat halte atau stasiun yang berada di sekitarnya untuk mengetahui pilihan akses transportasi umum.
+   </p>
+   <button class="primary-btn" onclick="openMap()">Jelajahi Peta →</button>
+   <span class="hero-note">Temukan destinasi bersejarah dan pilihan transportasi umum di sekitarnya.</span>
+  </div>
+
+  <div class="preview">
+   <div class="preview-head">
+    <span>GAMBARAN PETA SEJARAH</span>
+    <span style="color:#147b80">● INTERAKTIF</span>
+   </div>
+   <div class="preview-map">
+    <div class="preview-route a"></div>
+    <div class="preview-route b"></div>
+    <span class="preview-pin p1">🏛️</span>
+    <span class="preview-pin p2">🚇</span>
+    <span class="preview-pin p3">🕌</span>
+    <span class="preview-pin p4">🚆</span>
+    <span class="preview-pin p5">🌳</span>
+    <div class="preview-caption">Destinasi bersejarah dan akses transportasi</div>
+   </div>
+  </div>
+ </section>
+
+ <section class="section white">
+  <div class="eyebrow">APA YANG BISA KAMU LIHAT?</div>
+  <h2>Temukan tempat wisata dan pilihan aksesnya</h2>
+  <p class="section-intro">
+   Peta menggabungkan informasi wisata dan transportasi umum dalam satu tampilan.
+   Klik simbol di peta untuk membaca deskripsi objek wisata atau informasi halte dan stasiun.
+  </p>
+  <div class="feature-grid">
+   <article class="feature-card">
+    <div class="feature-emoji">🏛️</div>
+    <h3>Lokasi wisata</h3>
+    <p>Temukan persebaran objek wisata dengan simbol berbeda menurut jenisnya, seperti sejarah, religi, taman, seni dan budaya, belanja, kuliner, atau kategori lain sesuai data.</p>
+   </article>
+   <article class="feature-card">
+    <div class="feature-emoji">🚉</div>
+    <h3>Transportasi umum</h3>
+    <p>Periksa lokasi halte TransJakarta, stasiun MRT, stasiun KRL, serta jalur kereta yang tersedia pada data peta.</p>
+   </article>
+   <article class="feature-card">
+    <div class="feature-emoji">🧭</div>
+    <h3>Akses perjalanan</h3>
+    <p>Cari destinasi bersejarah dan lihat lokasi halte Transjakarta, stasiun MRT, dan stasiun KRL yang berada di sekitarnya.</p>
+   </article>
+  </div>
+ </section>
+
+ <section class="section grey">
+  <div class="eyebrow">CONTOH DESTINASI</div>
+  <h2>Beberapa tempat yang bisa kamu jelajahi</h2>
+  <p class="section-intro">  Temukan berbagai destinasi bersejarah di Jakarta Pusat dan kenali pilihan transportasi umum yang tersedia di sekitar setiap lokasi.</p>
+  <div class="destinations">
+   <div class="destination-card"><span class="emoji">🏛️</span><div><b>Monumen Nasional</b><small>Sejarah dan landmark</small></div></div>
+   <div class="destination-card"><span class="emoji">🌳</span><div><b>Taman Lapangan Banteng</b><small>Taman dan ruang terbuka</small></div></div>
+   <div class="destination-card"><span class="emoji">🕌</span><div><b>Masjid Istiqlal</b><small>Wisata religi</small></div></div>
+   <div class="destination-card"><span class="emoji">🏛️</span><div><b>Museum Nasional Indonesia</b><small>Sejarah dan budaya</small></div></div>
+   <div class="destination-card"><span class="emoji">🎭</span><div><b>Galeri Nasional Indonesia</b><small>Seni dan budaya</small></div></div>
+   <div class="destination-card"><span class="emoji">🛍️</span><div><b>Pasar Baru</b><small>Belanja dan kuliner</small></div></div>
+  </div>
+ </section>
+
+ <section class="section white">
+  <div class="eyebrow">CARA MENGGUNAKAN PETA</div>
+  <h2>Mulai dari destinasi yang ingin kamu kunjungi</h2>
+  <div class="steps">
+   <div class="step"><b>01 — Cari destinasi</b><p>Masukkan nama objek wisata pada kolom pencarian di halaman peta.</p></div>
+   <div class="step"><b>02 — Periksa akses</b><p>Lihat lokasi halte atau stasiun yang paling dekat secara geografis.</p></div>
+   <div class="step"><b>03 — Kenali pilihan transportasi</b><p>Periksa nama halte dan stasiun di sekitar destinasi.</p></div>
+  </div>
+ </section>
+
+ <footer class="footer">
+  <b>JELITA — JELAJAH LINTAS SEJARAH IBU KOTA</b><br>
+  Informasi persebaran destinasi bersejarah dan akses transportasi umum.
+ </footer>
+</section>
+
+<!-- ================= HALAMAN PETA ================= -->
+<section id="mapPage">
+ <div id="map"></div>
+
+ <header class="map-header">
+  <div class="map-brand-icon"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#d8c5a5" stroke-width="1"/><path d="M24 4v5M24 39v5M4 24h5M39 24h5" stroke="#d8c5a5" stroke-width="1.5"/><path d="M24 10l13 9H11zM14 22h20M16 23v12M24 23v12M32 23v12M12 36h24M10 39h28" fill="none" stroke="#f2ebdd" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="16" r="2" fill="#c5a66a"/></svg></div>
+  <div class="map-heading">
+   <b>JELITA — Jelajah Lintas Sejarah Ibu Kota</b>
+   <small>Visualisasi destinasi bersejarah, jaringan transportasi umum, dan akses menuju tempat tujuan.</small>
+  </div>
+  <button class="back-btn" onclick="goHome()">⌂ Beranda</button>
+  <button class="action-btn secondary" onclick="setMyLocation()" title="Gunakan lokasi perangkat untuk rute transportasi umum">◎ Lokasi Saya</button>
+  <div class="search-tools">
+   <input id="destinationSearch" autocomplete="off"
+          placeholder="Cari nama destinasi bersejarah..." aria-label="Cari destinasi">
+   <div id="destinationOptions" class="search-options" hidden></div>
+   <button class="action-btn" onclick="findDestination()">Cari</button>
+ 
+  </div>
+ </header>
+
+ <!-- Sidebar navigasi dan pilihan jenis wisata -->
+ <aside class="tourism-sidebar" aria-label="Navigasi dan filter jenis wisata">
+  <div class="sidebar-brand">Jelajahi Peta</div>
+  <nav class="sidebar-nav">
+   <a href="#" class="active" onclick="showAllTourism();return false;"><span>⌂</span> Beranda Peta</a>
+   <a href="#tourismCategories" onclick="document.getElementById('tourismCategories').scrollIntoView({behavior:'smooth'});return false;"><span>♧</span> Periode Sejarah</a>
+   <a href="#transportLegend" onclick="document.getElementById('transportLegend').scrollIntoView({behavior:'smooth'});return false;"><span>🚉</span> Transportasi Umum</a>
+   <a href="#" onclick="setMyLocation();return false;"><span>◎</span> Lokasi Saya</a>
+   <a href="#usageGuide" onclick="document.getElementById('usageGuide').scrollIntoView({behavior:'smooth'});return false;"><span>ⓘ</span> Cara Menggunakan</a>
+  </nav>
+  <hr class="sidebar-divider">
+  <div id="tourismCategories">
+   <div class="sidebar-category-title">Periode Sejarah</div>
+   <p class="sidebar-hint">Pilih periode untuk menyaring peta, lalu klik nama destinasi untuk membaca informasi sejarah.</p>
+<details class="category-group" data-category="kolonial"><summary class="category-item"><span class="period-symbol" style="background:#79543C">I</span><span>Era Kolonial</span></summary><div class="destination-sublist" id="destinations-kolonial"></div></details>
+<details class="category-group" data-category="kebangkitan"><summary class="category-item"><span class="period-symbol" style="background:#B08D57">II</span><span>Era Kebangkitan Nasional</span></summary><div class="destination-sublist" id="destinations-kebangkitan"></div></details>
+<details class="category-group" data-category="kemerdekaan"><summary class="category-item"><span class="period-symbol" style="background:#9B4141">III</span><span>Era Kemerdekaan</span></summary><div class="destination-sublist" id="destinations-kemerdekaan"></div></details>
+<details class="category-group" data-category="pasca"><summary class="category-item"><span class="period-symbol" style="background:#536F66">IV</span><span>Era Pascakemerdekaan</span></summary><div class="destination-sublist" id="destinations-pasca"></div></details>
+  </div>
+  <hr class="sidebar-divider">
+  <div id="transportLegend">
+   <div class="sidebar-category-title">Transportasi Umum</div>
+   <p class="sidebar-hint">Keterangan moda transportasi umum yang tersedia.</p>
+   <div class="category-item" style="cursor:default"><span class="category-emoji">🚌</span><span>Halte TransJakarta</span></div>
+   <div class="category-item" style="cursor:default"><span class="category-emoji">🚇</span><span>Stasiun MRT Jakarta</span></div>
+   <div class="category-item" style="cursor:default"><span class="category-emoji">🚆</span><span>Stasiun KRL Commuter Line</span></div>
+  </div>
+  <hr class="sidebar-divider">
+  <div id="usageGuide">
+   <div class="sidebar-category-title">Cara Menggunakan</div>
+   <ul class="sidebar-hint" style="padding-left:18px;margin-top:0"><li>Pilih periode sejarah, lalu klik nama destinasi.</li><li>Gunakan tombol <b>Lokasi Saya</b> dan izinkan akses lokasi pada browser. Jika GPS tidak tersedia, pilih titik awal secara manual pada peta.</li><li>Gunakan tombol rute transportasi umum untuk melihat pilihan perjalanan menuju destinasi.</li><li>Rute perjalanan akan otomatis terbuka pada layanan peta eksternal.</li></ul>
+  </div>
+ </aside>
+
+ <!-- Zoom dan ruler -->
+ <div class="map-tools" aria-label="Kontrol peta">
+  <button class="map-tool" title="Perbesar peta" aria-label="Perbesar peta" onclick="map.zoomIn()">+</button>
+  <button class="map-tool" title="Perkecil peta" aria-label="Perkecil peta" onclick="map.zoomOut()">−</button>
+  <button class="map-tool" id="measureButton" title="Ukur jarak" aria-label="Ukur jarak" onclick="toggleMeasure()">↔</button>
+  <button class="map-tool" title="Kembali ke tampilan seluruh destinasi" aria-label="Tampilkan seluruh destinasi" onclick="showAllTourism()">⌖</button>
+ </div>
+
+ <!-- Panel layer dan basemap -->
+ <aside class="panel" id="mapDataPanel">
+  <h3>Layer Peta</h3>
+  <div class="layer-group-label">Periode Sejarah</div>
+  <label class="layer-item"><input type="checkbox" id="toggleTourism" checked><span class="layer-symbol">🏛️</span> Destinasi bersejarah</label>
+  <div class="layer-group-label" id="transportLayers">Titik Transportasi Umum</div>
+  <label class="layer-item"><input type="checkbox" id="toggleTJ"><span class="layer-symbol">🚌</span> Halte TransJakarta</label>
+  <label class="layer-item"><input type="checkbox" id="toggleMRTStation"><span class="layer-symbol">🚇</span> Stasiun MRT</label>
+  <label class="layer-item"><input type="checkbox" id="toggleKRLStation"><span class="layer-symbol">🚆</span> Stasiun KRL</label>
+  <div class="layer-group-label">Jaringan Transportasi dan Jalan</div>
+  <label class="layer-item"><input type="checkbox" id="toggleMRTLine"><span class="layer-symbol" style="color:#1769E0">╫</span> Jalur MRT</label>
+  <label class="layer-item"><input type="checkbox" id="toggleKRLLine"><span class="layer-symbol" style="color:#E32636">╫</span> Jalur KRL</label>
+  <label class="layer-item"><input type="checkbox" id="toggleRoad"><span class="layer-symbol">〰</span> Jaringan jalan</label>
+  <div class="layer-group-label">Batas Administrasi</div>
+  <label class="layer-item"><input type="checkbox" id="toggleBoundary" checked><span class="layer-symbol">⬚</span> Batas administrasi</label>
+
+  <hr class="panel-divider">
+  <h3>Basemap</h3>
+  <div class="basemap-grid">
+   <label class="basemap-card">
+    <input type="radio" name="basemap" value="satellite">
+    <div class="basemap-preview"><div id="satellitePreviewMap" class="basemap-mini-map"></div></div>
+    <span class="basemap-name">Citra satelit</span>
+   </label>
+   <label class="basemap-card">
+    <input type="radio" name="basemap" value="google" checked>
+    <div class="basemap-preview"><div id="roadPreviewMap" class="basemap-mini-map"></div></div>
+    <span class="basemap-name">Google Road</span>
+   </label>
+  </div>
+  <hr class="panel-divider">
+  <div class="panel-action">
+   <button class="action-btn secondary" onclick="exportGeoJSON()">Ekspor GeoJSON</button>
+   <button class="action-btn dark" onclick="showAllTourism()">Lihat semua periode</button>
+  </div>
+  <p style="font-size:11px;line-height:1.5;color:#708292;margin:12px 0 0">
+   Ekspor akan mengunduh setiap layer sebagai berkas GeoJSON terpisah.
+  </p>
+ </aside>
+
+ <!-- Hasil pencarian dan akses -->
+ <aside class="result-panel" id="accessResult"></aside>
+
+ <!-- Legenda lengkap -->
+ <div class="legend-panel">
+  <b>Legenda</b>
+  <div class="layer-group-label">Periode Sejarah</div>
+<div class="legend-row"><span class="period-symbol" style="background:#79543C">I</span> Era Kolonial</div>
+<div class="legend-row"><span class="period-symbol" style="background:#B08D57">II</span> Era Kebangkitan Nasional</div>
+<div class="legend-row"><span class="period-symbol" style="background:#9B4141">III</span> Era Kemerdekaan</div>
+<div class="legend-row"><span class="period-symbol" style="background:#536F66">IV</span> Era Pascakemerdekaan</div>
+  <div class="layer-group-label" id="transportLayers">Titik Transportasi Umum</div>
+  <div class="legend-row"><span class="legend-emoji">🚌</span> Halte TransJakarta</div>
+  <div class="legend-row"><span class="legend-emoji">🚇</span> Stasiun MRT</div>
+  <div class="legend-row"><span class="legend-emoji">🚆</span> Stasiun KRL</div>
+  <div class="layer-group-label">Jaringan Transportasi dan Jalan</div>
+  <div class="legend-row"><span class="legend-line mrt"></span> Jalur MRT</div>
+  <div class="legend-row"><span class="legend-line krl"></span> Jalur KRL</div>
+  <div class="legend-row"><span class="legend-emoji">〰</span> Jaringan jalan</div>
+  <div class="layer-group-label">Batas Administrasi</div>
+  <div class="legend-row"><span class="legend-boundary"></span> Batas administrasi</div>
+ </div>
+</section>
+
+<script>
+/* ================= INISIALISASI PETA ================= */
+const map = L.map('map', {
+ zoomControl:false,
+ preferCanvas:true
+}).setView([-6.1818,106.8272],13);
+
+/* Basemap yang digunakan */
+const baseSatellite = L.tileLayer(
+ 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+ {attribution:'Tiles © Esri',maxZoom:19}
+);
+
+const baseGoogle = L.tileLayer(
+ 'https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
+ {attribution:'Map data © Google',maxZoom:20}
+);
+
+/* Preview basemap memakai peta tile sungguhan, bukan ilustrasi garis */
+const satellitePreview = L.map('satellitePreviewMap',{
+ zoomControl:false, attributionControl:false, dragging:false,
+ scrollWheelZoom:false, doubleClickZoom:false, boxZoom:false,
+ keyboard:false, tap:false
+}).setView([-6.1818,106.8272],13);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{
+ maxZoom:19, attribution:'Tiles © Esri'
+}).addTo(satellitePreview);
+const roadPreview = L.map('roadPreviewMap',{
+ zoomControl:false, attributionControl:false, dragging:false,
+ scrollWheelZoom:false, doubleClickZoom:false, boxZoom:false,
+ keyboard:false, tap:false
+}).setView([-6.1818,106.8272],13);
+L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',{
+ maxZoom:20, attribution:'Map data © Google'
+}).addTo(roadPreview);
+
+/* Google Road menjadi basemap awal */
+baseGoogle.addTo(map);
+
+/* Rute ditampilkan langsung pada peta menggunakan layanan OSRM publik.
+   Jika layanan tidak tersedia, pengguna mendapat pesan yang jelas. */
+let activeRouteLayer=null;
+let routeStartMarker=null;
+async function showRouteOnMap(from,to,label){
+ map.closePopup();
+ const panel=document.getElementById('accessResult');
+ showResult('Memuat rute','<p>Sedang mencari rute dan menggambarkannya langsung pada peta…</p>');
+ const url='https://router.project-osrm.org/route/v1/driving/'+
+  from.lng+','+from.lat+';'+to.lng+','+to.lat+'?overview=full&geometries=geojson&steps=false';
+ try{
+  const response=await fetch(url);
+  if(!response.ok)throw new Error('routing unavailable');
+  const data=await response.json();
+  if(data.code!=='Ok'||!data.routes||!data.routes.length)throw new Error('route not found');
+  const route=data.routes[0];
+  if(activeRouteLayer)map.removeLayer(activeRouteLayer);
+  activeRouteLayer=L.geoJSON({type:'Feature',properties:{},geometry:route.geometry},{
+   style:{color:'#e11d48',weight:6,opacity:.9}
+  }).addTo(map);
+  const bounds=activeRouteLayer.getBounds();
+  map.fitBounds(bounds.pad(.18),{maxZoom:16});
+  const km=(route.distance/1000).toFixed(2);
+  const mins=Math.max(1,Math.round(route.duration/60));
+  showResult('Rute ditampilkan di peta',
+   '<p>Rute menuju <b>'+escapeHTML(label)+'</b> sudah digambar pada peta.</p>'+
+   '<div class="near-item"><b>Jarak rute: '+km+' km</b><small>Perkiraan waktu berkendara: ± '+mins+' menit. Waktu aktual dapat berubah mengikuti kondisi lalu lintas.</small></div>'+
+   '<p><small>Rute ini menggunakan jaringan jalan untuk kendaraan (bukan rute pejalan kaki atau angkutan umum). Garis biru menunjukkan rute yang dihitung.</small></p>'+
+   '<button class="route-button" onclick="clearDisplayedRoute()">Hapus rute dari peta</button>');
+ }catch(err){
+  showResult('Rute tidak tersedia','<p>Rute tidak dapat dimuat saat ini. Periksa koneksi internet lalu coba lagi. Perhitungan rute langsung bergantung pada layanan routing eksternal.</p>');
+ }
+}
+function clearDisplayedRoute(){
+ if(activeRouteLayer){map.removeLayer(activeRouteLayer);activeRouteLayer=null;}
+ closeResult();
+}
+
+/* ================= FUNGSI DASAR ================= */
+function escapeHTML(value){
+ return String(value == null ? '' : value).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+ });
+}
+
+/* Ambil nilai dari nama field yang tersedia.
+   Ini membantu menghadapi variasi huruf besar/kecil nama kolom. */
+function getField(properties,candidates){
+ const p=properties||{};
+ for(let i=0;i<candidates.length;i++){
+  const wanted=candidates[i].toLowerCase();
+  const key=Object.keys(p).find(function(k){return k.toLowerCase()===wanted;});
+  if(key!==undefined && p[key]!==null && String(p[key]).trim()!==''){
+   return p[key];
+  }
+ }
+ return '';
+}
+
+function detailRow(label,value){
+ if(value===null||value===undefined||String(value).trim()==='')return '';
+ return '<div class="popup-detail"><span>'+escapeHTML(label)+'</span><span>'+
+  escapeHTML(value)+'</span></div>';
+}
+
+/* ================= POPUP TERPILIH =================
+   Tidak menampilkan seluruh tabel atribut.
+   Field teknis seperti objectid, fid, koordinat, dan kode
+   tetap ada pada data, tetapi tidak ditampilkan di popup. */
+function popupContent(feature,layerType){
+ const p=(feature&&feature.properties)||{};
+ let title='',subtitle='',description='',details='';
+
+ if(layerType==='tourism'){
+  title=getField(p,['nama_desti','nama','NAMA'])||'Destinasi bersejarah';
+  subtitle=p.periode||'Destinasi bersejarah';
+  description=getField(p,['deskripsi','description','keterangan']);
+  details+=detailRow('Kategori asal',p.jenis_wisa);
+  details+=detailRow('Lokasi',getField(p,['lokasi','alamat']));
+  details+=detailRow('Wilayah',getField(p,['wilayah','kota_admin','admin_city']));
+  details+=detailRow('Kecamatan',getField(p,['kecamatan','district']));
+  details+=detailRow('Kelurahan',getField(p,['kelurahan','kelurahan_desa','sub_dis']));
+  if(!description){
+   description='Informasi deskripsi belum tersedia pada atribut objek ini.';
+  }
+ }else if(layerType==='transjakarta'){
+  title=getField(p,['nama','nama_pengi','nama_penginput'])||'Halte TransJakarta';
+  subtitle='Halte TransJakarta';
+  details+=detailRow('Jenis',getField(p,['jenis']));
+  details+=detailRow('Alamat',getField(p,['alamat']));
+  details+=detailRow('Kelurahan',getField(p,['kelurahan']));
+  details+=detailRow('Kecamatan',getField(p,['kecamatan']));
+  details+=detailRow('Kota administrasi',getField(p,['kota_admin']));
+  details+=detailRow('Koridor',getField(p,['koridor']));
+ }else if(layerType==='mrtStation'){
+  title=getField(p,['nama_stasi','nama','station'])||'Stasiun MRT';
+  subtitle='Stasiun MRT';
+  details+=detailRow('Status fasilitas',getField(p,['status_fas']));
+  details+=detailRow('Keterangan',getField(p,['keterangan']));
+ }else if(layerType==='krlStation'){
+  title=getField(p,['station','nama_stasi','nama'])||'Stasiun KRL';
+  subtitle='Stasiun KRL';
+  details+=detailRow('Tipe',getField(p,['type']));
+  details+=detailRow('Alamat',getField(p,['address','alamat']));
+  details+=detailRow('Kecamatan',getField(p,['district','kecamatan']));
+  details+=detailRow('Kelurahan',getField(p,['sub_dis','kelurahan']));
+  details+=detailRow('Kota administrasi',getField(p,['admin_city','kota_admin']));
+ }else if(layerType==='mrtLine'){
+  title=getField(p,['line','line_infor','corridor'])||'Jalur MRT';
+  subtitle='Jaringan jalur MRT';
+  details+=detailRow('Informasi jalur',getField(p,['line_infor']));
+  details+=detailRow('Fase',getField(p,['fase']));
+  details+=detailRow('Koridor',getField(p,['corridor']));
+  details+=detailRow('Mulai operasi',getField(p,['start_ops']));
+ }else if(layerType==='krlLine'){
+  title='Jalur KRL';
+  subtitle='Jaringan jalur kereta';
+ }else if(layerType==='road'){
+  title=getField(p,['nama jalan','nama_jalan','nama'])||'Jaringan jalan';
+  subtitle='Jaringan jalan';
+  details+=detailRow('Kelas jalan',getField(p,['kelas_jalan']));
+  details+=detailRow('Lebar jalan',getField(p,['lebar_jalan']));
+ }else if(layerType==='boundary'){
+  title=getField(p,['nama','nama_wilayah','kecamatan','kelurahan'])||'Batas administrasi';
+  subtitle='Batas administrasi';
+  details+=detailRow('Wilayah',getField(p,['wilayah','nama_wilayah']));
+  details+=detailRow('Kecamatan',getField(p,['kecamatan']));
+  details+=detailRow('Kelurahan',getField(p,['kelurahan']));
+ }else{
+  title='Informasi objek';
+ }
+
+ let html='<div class="popup-title">'+escapeHTML(title)+'</div>';
+ if(subtitle)html+='<div class="popup-subtitle">'+escapeHTML(subtitle)+'</div>';
+ if(description)html+='<div class="popup-description">'+escapeHTML(description)+'</div>';
+ if(details)html+='<div class="popup-details">'+details+'</div>';
+ if(layerType==='tourism')html+='<button type="button" class="popup-access" onclick="openSelectedAccess()">Lihat akses transportasi →</button>';
+ return html;
+}
+
+/* ================= SIMBOL OBJEK WISATA =================
+   Kategori dibaca dari field jenis_wisata terlebih dahulu. */
+function tourismSymbol(feature){
+ const p=feature.properties; return [p.simbol,p.warna,'#ffffff'];
+}
+
+function pointIcon(emoji,bg,fg,transport){
+ return L.divIcon({
+  className:'',
+  html:'<div class="custom-marker '+(transport?'transport':'')+
+   '" style="background:'+bg+';color:'+fg+'">'+emoji+'</div>',
+  iconSize:[21,21],iconAnchor:[10.5,10.5],popupAnchor:[0,-11]
+ });
+}
+
+let selectedTourismFeature=null;
+function applySelectedTourismMarker(layer){
+ const el=layer.getElement&&layer.getElement();
+ const selected=!!(selectedTourismFeature&&layer.feature===selectedTourismFeature);
+ if(el)el.classList.toggle('selected-tourism-marker',selected);
+ if(layer.setZIndexOffset)layer.setZIndexOffset(selected?10000:0);
+}
+function setSelectedTourism(feature){
+ selectedTourismFeature=feature||null;
+ tourismLayer.eachLayer(applySelectedTourismMarker);
+}
+function pointLayer(data,iconFunction,layerType){
+ return L.geoJSON(data,{
+  pointToLayer:function(feature,latlng){
+   return L.marker(latlng,{icon:iconFunction(feature)});
+  },
+  onEachFeature:function(feature,layer){
+   layer.bindPopup(popupContent(feature,layerType),{
+    className:layerType==='tourism'?'tourism-popup':'',
+    autoPan:false,keepInView:false,maxWidth:330
+   });
+   if(layerType==='tourism'){
+    layer.on('click',function(){
+     setSelectedTourism(feature);
+     currentDestination=layer.getLatLng();
+     currentDestinationName=tourismName(feature);
+     accessGeneration++;
+     nearbyAccessLayer.clearLayers();
+     closeResult();
+    });
+   }
+  }
+ });
+}
+
+/* ================= LAYER TITIK ================= */
+const tourismLayer=pointLayer(json_DestinasiSejarah,function(f){
+ const s=tourismSymbol(f);
+ return pointIcon(s[0],s[1],s[2],false);
+},'tourism');
+tourismLayer.on('layeradd',function(e){
+ if(selectedTourismFeature)applySelectedTourismMarker(e.layer);
+});
+
+const tjLayer=pointLayer(json_Transjakarta_8,function(){
+ return pointIcon('🚌','#dcecff','#145a9e',true);
+},'transjakarta');
+
+const mrtStationLayer=pointLayer(json_StasiunMRT_7,function(){
+ return pointIcon('🚇','#d9f2f0','#116a65',true);
+},'mrtStation');
+
+const krlStationLayer=pointLayer(json_StasiunKRL_9,function(){
+ return pointIcon('🚆','#e0f3e8','#176b3a',true);
+},'krlStation');
+
+/* ================= LAYER GARIS DAN POLIGON ================= */
+// Simbolisasi rel: garis dasar gelap, bantalan rel, dan garis warna jalur.
+// Warna jalur dibuat konsisten: MRT biru dan KRL merah.
+function railwayLayer(data,color,type){
+ return L.geoJSON(data,{
+  style:function(){return {color:'#34495e',weight:5,opacity:.9,lineCap:'butt',lineJoin:'round'};},
+  onEachFeature:function(feature,layer){
+   // Garis utama berwarna serta pola bantalan di atasnya agar menyerupai rel.
+   const sleeper=L.geoJSON(feature,{style:function(){return {color:'#f8fafc',weight:3,opacity:.95,dashArray:'1 10',lineCap:'butt',lineJoin:'round'};},interactive:false});
+   const core=L.geoJSON(feature,{style:function(){return {color:color,weight:2.2,opacity:1,lineCap:'butt',lineJoin:'round'};},interactive:false});
+   layer.bindPopup(popupContent(feature,type));
+   layer._railOverlays=[sleeper,core];
+  },
+  filter:function(){return true;}
+ });
+}
+const mrtLineLayer=railwayLayer(json_JalurMRT_5,'#1769E0','mrtLine');
+const krlLineLayer=railwayLayer(json_JalurKereta_6,'#E32636','krlLine');
+function addRailOverlays(layer){
+ layer.eachLayer(function(base){(base._railOverlays||[]).forEach(function(over){over.addTo(map);});});
+}
+function removeRailOverlays(layer){
+ layer.eachLayer(function(base){(base._railOverlays||[]).forEach(function(over){map.removeLayer(over);});});
+}
+
+
+const roadLayer=L.geoJSON(json_Jalan_4,{
+ style:function(){return {color:'#8996a1',weight:1,opacity:.45};},
+ onEachFeature:function(f,l){l.bindPopup(popupContent(f,'road'));}
+});
+
+const boundaryLayer=L.geoJSON(json_BatasAdm_3,{
+ style:function(){return {
+  color:'#647b8c',weight:1.5,dashArray:'5 5',
+  fillColor:'#dce7ed',fillOpacity:.12
+ };},
+ onEachFeature:function(f,l){l.bindPopup(popupContent(f,'boundary'));}
+});
+
+/* Layer yang aktif saat peta dibuka */
+tourismLayer.addTo(map);
+
+
+
+
+
+
+
+
+boundaryLayer.addTo(map);
+
+/* ================= KONTROL CHECKBOX LAYER ================= */
+function connectToggle(id,layer){
+ document.getElementById(id).addEventListener('change',function(e){
+  const isRail=(layer===mrtLineLayer||layer===krlLineLayer);
+  if(e.target.checked){map.addLayer(layer);if(isRail)addRailOverlays(layer);}
+  else{if(isRail)removeRailOverlays(layer);map.removeLayer(layer);}
+ });
+}
+connectToggle('toggleTourism',tourismLayer);
+
+/* Sidebar kategori: klik nama destinasi untuk melihat akses transum terdekat */
+function tourismCategoryKey(feature){return feature.properties.periode_id;}
+function tourismName(feature){return String(getField((feature&&feature.properties)||{},['nama_desti','nama','NAMA'])||'Destinasi bersejarah');}
+function buildDestinationSubmenus(){
+ const groups={};
+ destinationData.forEach(function(feature){
+  const category=tourismCategoryKey(feature),name=tourismName(feature);
+  if(!groups[category])groups[category]=new Map();
+  if(!groups[category].has(name))groups[category].set(name,feature);
+ });
+ Object.keys(groups).forEach(function(category){
+  const container=document.getElementById('destinations-'+category); if(!container)return;
+  container.innerHTML='';
+  Array.from(groups[category].keys()).sort(function(a,b){return a.localeCompare(b,'id');}).forEach(function(name){
+   const button=document.createElement('button'); button.type='button'; button.className='destination-item'; button.textContent=name;
+   button.addEventListener('click',function(){selectDestinationByName(name);});
+   container.appendChild(button);
+  });
+ });
+ document.querySelectorAll('.category-group').forEach(function(group){
+  const box=group.querySelector('.destination-sublist');
+  if(box&&!box.children.length){const empty=document.createElement('div');empty.className='destination-empty';empty.textContent='Tidak ada destinasi pada kategori ini di data.';box.appendChild(empty);}
+ });
+}
+function selectDestinationByName(name){
+ const feature=destinationData.find(function(f){return tourismName(f)===name;});
+ if(!feature)return;
+ const xy=feature.geometry.coordinates, ll=L.latLng(xy[1],xy[0]);
+ currentDestination=ll;currentDestinationName=name;
+ ensureDestinationVisible(feature);
+ setSelectedTourism(feature);
+ openMap();focusDestination(ll);
+ if(!document.body.classList.contains('preview-map') || new URLSearchParams(window.location.search).get('interactive') === '1'){
+  tourismLayer.eachLayer(function(layer){if(layer.feature===feature&&layer.openPopup)layer.openPopup();});
+ }
+ closeResult();
+ nearbyAccessLayer.clearLayers();
+ accessGeneration++;
+}
+function updateTourismCategoryFilter(){}
+function setTourismCategories(){}
+connectToggle('toggleTJ',tjLayer);
+connectToggle('toggleMRTStation',mrtStationLayer);
+connectToggle('toggleKRLStation',krlStationLayer);
+connectToggle('toggleMRTLine',mrtLineLayer);
+connectToggle('toggleKRLLine',krlLineLayer);
+connectToggle('toggleRoad',roadLayer);
+connectToggle('toggleBoundary',boundaryLayer);
+
+/* ================= PILIH BASEMAP ================= */
+document.querySelectorAll('input[name="basemap"]').forEach(function(input){
+ input.addEventListener('change',function(){
+  [baseSatellite,baseGoogle].forEach(function(layer){
+   if(map.hasLayer(layer))map.removeLayer(layer);
+  });
+  if(this.value==='satellite')baseSatellite.addTo(map);
+  if(this.value==='google')baseGoogle.addTo(map);
+ });
+});
+
+/* ================= BERANDA DAN TAMPILAN PETA ================= */
+function openMap(){
+ document.getElementById('landing').style.display='none';
+ document.getElementById('mapPage').style.display='block';
+ setTimeout(function(){
+  map.invalidateSize({pan:false});
+  if(satellitePreview) satellitePreview.invalidateSize(true);
+  if(roadPreview) roadPreview.invalidateSize(true);
+ },250);
+}
+
+function fitPopupIntoSafeArea(popup){
+ const mapEl=map.getContainer();
+ const box=mapEl.getBoundingClientRect();
+ const header=document.querySelector('.map-header').getBoundingClientRect();
+ const left=document.querySelector('.tourism-sidebar').getBoundingClientRect();
+ const right=document.querySelector('.panel').getBoundingClientRect();
+
+ const safeTop=Math.max(12,header.bottom-box.top+14);
+ const safeBottom=box.height-14;
+ const wide=box.width>900;
+ const safeLeft=wide?Math.max(12,left.right-box.left+12):12;
+ const safeRight=wide?Math.min(box.width-12,right.left-box.left-12):box.width-12;
+ const safeWidth=Math.max(190,safeRight-safeLeft-20);
+ const safeHeight=Math.max(130,safeBottom-safeTop-20);
+
+ popup.options.maxWidth=Math.min(340,safeWidth);
+ popup.options.maxHeight=safeHeight;
+ popup.options.autoPanPaddingTopLeft=L.point(safeLeft,safeTop);
+ popup.options.autoPanPaddingBottomRight=L.point(box.width-safeRight,14);
+ popup.update();
+
+ // Geser peta setelah popup dirender agar badan dan segitiga penunjuknya
+ // tetap terlihat di bawah header dan tidak tertutup panel samping.
+ requestAnimationFrame(function(){
+  const el=popup.getElement();
+  if(!el)return;
+  const r=el.getBoundingClientRect();
+  const minLeft=wide?Math.max(box.left+12,left.right+12):box.left+12;
+  const maxRight=wide?Math.min(box.right-12,right.left-12):box.right-12;
+  const minTop=box.top+safeTop;
+  const maxBottom=box.top+safeBottom;
+  let dx=0,dy=0;
+  if(r.left<minLeft)dx=r.left-minLeft;
+  else if(r.right>maxRight)dx=r.right-maxRight;
+  if(r.top<minTop)dy=r.top-minTop;
+  else if(r.bottom>maxBottom)dy=r.bottom-maxBottom;
+  if(dx||dy)map.panBy([dx,dy],{animate:false});
+ });
+}
+map.on('popupopen',function(e){
+ map.stop();
+ fitPopupIntoSafeArea(e.popup);
+});
+map.on('popupclose',function(){
+ // Penanda destinasi terpilih tetap menyala meskipun popup ditutup.
+ if(selectedTourismFeature)tourismLayer.eachLayer(applySelectedTourismMarker);
+});
+
+function focusDestination(ll){
+ map.stop();
+ map.invalidateSize({pan:false});
+ map.setView(ll,16,{animate:false});
+}
+function goHome(){
+ const params=new URLSearchParams(window.location.search);
+ if(params.get('page')==='2'){
+  const homeUrl=new URL('../index.html',window.location.href);
+  const returnTo=params.get('returnTo');
+  const placeKey=params.get('placeKey');
+  if(returnTo)homeUrl.searchParams.set('returnTo',returnTo);
+  if(placeKey)homeUrl.searchParams.set('placeKey',placeKey);
+  if(returnTo)homeUrl.hash=returnTo;
+  window.top.location.href=homeUrl.href;
+  return;
+ }
+ document.getElementById('mapPage').style.display='none';
+ document.getElementById('landing').style.display='block';
+}
+function filterPeriod(key){
+ tourismLayer.clearLayers();
+ tourismLayer.addData({type:'FeatureCollection',features:destinationData.filter(f=>!key||f.properties.periode_id===key)});
+ document.getElementById('toggleTourism').checked=true;
+ if(!map.hasLayer(tourismLayer))tourismLayer.addTo(map);
+ const bounds=tourismLayer.getBounds(); if(bounds.isValid())map.fitBounds(bounds.pad(.15));
+ closeResult();
+}
+function ensureDestinationVisible(feature){
+ if(!tourismLayer.getLayers().some(l=>l.feature===feature))filterPeriod('');
+ document.getElementById('toggleTourism').checked=true;
+ if(!map.hasLayer(tourismLayer))tourismLayer.addTo(map);
+}
+function showAllTourism(){
+ filterPeriod('');
+ const bounds=tourismLayer.getBounds();
+ if(bounds.isValid())map.fitBounds(bounds.pad(.08));
+ closeResult();
+}
+
+/* ================= PENCARIAN DESTINASI ================= */
+const destinationData=(json_DestinasiSejarah.features||[]).filter(function(f){
+ return f.geometry&&f.geometry.coordinates;
+});
+const destinationInput=document.getElementById('destinationSearch');
+const destinationOptions=document.getElementById('destinationOptions');
+
+function getDestinationName(feature){
+ return getField(feature.properties,['nama_desti','nama','NAMA'])||'Destinasi bersejarah';
+}
+
+buildDestinationSubmenus();
+
+function renderSearch(){
+ const q=destinationInput.value.trim().toLowerCase();
+ const matches=destinationData.filter(f=>getDestinationName(f).toLowerCase().includes(q));
+ destinationOptions.replaceChildren();
+ matches.sort((a,b)=>getDestinationName(a).localeCompare(getDestinationName(b))).forEach(f=>{
+  const button=document.createElement('button'); button.type='button'; button.textContent=getDestinationName(f);
+  button.addEventListener('click',()=>{destinationInput.value=getDestinationName(f);destinationOptions.hidden=true;selectDestinationByName(getDestinationName(f));});
+  destinationOptions.append(button);
+ });
+ if(!matches.length){const note=document.createElement('div');note.className='search-empty';note.textContent='Destinasi tidak ditemukan';destinationOptions.append(note);}
+ destinationOptions.hidden=false;return matches;
+}
+destinationInput.addEventListener('input',renderSearch);
+destinationInput.addEventListener('focus',renderSearch);
+destinationInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();findDestination();}if(e.key==='Escape')destinationOptions.hidden=true;});
+document.addEventListener('click',e=>{if(!e.target.closest('.search-tools'))destinationOptions.hidden=true;});
+function findDestination(){
+ const matches=renderSearch(); const exact=matches.find(f=>getDestinationName(f).toLowerCase()===destinationInput.value.trim().toLowerCase());
+ const chosen=exact||(matches.length===1?matches[0]:null);
+ if(chosen){destinationInput.value=getDestinationName(chosen);destinationOptions.hidden=true;selectDestinationByName(getDestinationName(chosen));}
+}
+document.querySelectorAll('.category-group summary').forEach(summary=>summary.addEventListener('click',()=>{const group=summary.parentElement;if(!group.open){document.querySelectorAll('.category-group').forEach(g=>{if(g!==group)g.open=false;});filterPeriod(group.dataset.category);}}));
+
+/* Akses jalan kaki dari destinasi ke titik transportasi terdekat. */
+let nearbyAccessLayer=L.layerGroup().addTo(map);
+let accessGeneration=0;
+function openSelectedAccess(){if(!currentDestination)return;map.closePopup();showNearbyAccess(currentDestination,currentDestinationName);}
+
+async function pedestrianRoute(from,to){
+ const request={locations:[{lat:from.lat,lng:from.lng},{lat:to.lat,lng:to.lng}],costing:'pedestrian',units:'kilometers',directions_options:{units:'kilometers'}};
+ const url='https://valhalla1.openstreetmap.de/route?json='+encodeURIComponent(JSON.stringify(request));
+ const response=await fetch(url); if(!response.ok)throw new Error('walking route unavailable');
+ const data=await response.json(); if(!data.trip||!data.trip.legs||!data.trip.legs.length)throw new Error('no walking path');
+ const coords=decodePolyline6(data.trip.legs[0].shape);
+ if(!coords.length)throw new Error('empty walking path');
+ return {coords:coords,distance:(data.trip.summary&&data.trip.summary.length||0)*1000,minutes:Math.max(1,Math.round((data.trip.summary&&data.trip.summary.time||0)/60))};
+}
+function decodePolyline6(str){
+ let index=0,lat=0,lng=0,coords=[];
+ while(index<str.length){let b,shift=0,result=0;do{b=str.charCodeAt(index++)-63;result|=(b&0x1f)<<shift;shift+=5;}while(b>=0x20);lat+=(result&1)?~(result>>1):(result>>1);shift=0;result=0;do{b=str.charCodeAt(index++)-63;result|=(b&0x1f)<<shift;shift+=5;}while(b>=0x20);lng+=(result&1)?~(result>>1):(result>>1);coords.push([lat/1e6,lng/1e6]);}
+ return coords;
+}
+function transitModeConfig(mode){
+ if(mode==='MRT')return {layer:mrtStationLayer,type:'Stasiun MRT',fields:['nama_stasi','nama','station'],color:'#2563eb'};
+ if(mode==='KRL')return {layer:krlStationLayer,type:'Stasiun KRL',fields:['station','nama_stasi','nama'],color:'#dc2626'};
+ return {layer:tjLayer,type:'Halte TransJakarta',fields:['nama','nama_pengi','alamat'],color:'#F28C28'};
+}
+function showDestinationTransitMode(mode){
+ if(!currentDestination){showResult('Pilih destinasi terlebih dahulu','Pilih destinasi bersejarah untuk melihat akses transportasi umum.');return;}
+ const cfg=transitModeConfig(mode),items=[];
+ cfg.layer.eachLayer(function(l){if(!l.getLatLng)return;const p=(l.feature&&l.feature.properties)||{},pt=l.getLatLng();items.push({name:getField(p,cfg.fields)||cfg.type,point:pt,distance:currentDestination.distanceTo(pt)});});
+ items.sort(function(a,b){return a.distance-b.distance;});
+ if(!items.length){showResult('Data moda belum tersedia','Tidak ditemukan titik '+escapeHTML(cfg.type)+' pada data peta.');return;}
+ const item=items[0],meters=item.distance,minutes=Math.max(1,Math.round(meters/80));
+ nearbyAccessLayer.clearLayers();
+ const line=L.polyline([currentDestination,item.point],{color:cfg.color,weight:3.5,opacity:.95,dashArray:'7 7',lineCap:'round'}).addTo(nearbyAccessLayer);
+ const distance=meters<1000?Math.round(meters)+' m':(meters/1000).toFixed(2)+' km';
+ line.bindTooltip(escapeHTML(distance+' · ± '+minutes+' menit berjalan kaki'),{permanent:true,direction:'center',className:'access-distance-label',opacity:1});
+ L.circleMarker(item.point,{radius:6,color:'#fff',weight:2,fillColor:cfg.color,fillOpacity:1}).addTo(nearbyAccessLayer);
+ showResult(currentDestinationName,'<p><b>Akses '+escapeHTML(mode)+' terdekat</b></p><div class="near-item" style="border-left:4px solid '+cfg.color+';padding-left:10px;margin-left:1px"><b>'+escapeHTML(cfg.type+' · '+item.name)+'</b><small>Jarak garis lurus: ± '+distance+'<br>Perkiraan berjalan kaki: ± '+minutes+' menit</small></div><p><small>Garis putus-putus berwarna '+(mode==='MRT'?'biru':mode==='KRL'?'merah':'oranye')+' menghubungkan destinasi dengan titik '+escapeHTML(cfg.type)+' terdekat. Ini merupakan penghubung perkiraan, bukan jalur pedestrian terverifikasi.</small></p>'+destinationModePills(mode)+mapsTransitButton()+'<button class="route-button" onclick="showNearbyAccess(currentDestination,currentDestinationName)">Tampilkan semua akses terdekat</button>');
+}
+function destinationModePills(active){
+ return '<div class="destination-mode-pills" style="display:flex;flex-wrap:wrap;gap:7px;margin:12px 0">'+
+  [['TransJakarta','TransJakarta','#F28C28'],['MRT','MRT','#2563eb'],['KRL','KRL','#dc2626']].map(function(x){return '<button type="button" onclick="showDestinationTransitMode(\''+x[0]+'\')" style="border:1px solid '+x[2]+';border-radius:999px;padding:7px 11px;background:'+(active===x[0]?x[2]:'#fff')+';color:'+(active===x[0]?'#fff':x[2])+';cursor:pointer;font:inherit;font-size:12px">'+x[1]+'</button>';}).join('')+'</div>';
+}
+async function showNearbyAccess(ll,name){
+ const generation=++accessGeneration; map.closePopup();
+ nearbyAccessLayer.clearLayers();
+ const items=[];
+ function collect(layer,type,fields){layer.eachLayer(function(l){if(!l.getLatLng)return;const p=(l.feature&&l.feature.properties)||{},pt=l.getLatLng();items.push({type:type,name:getField(p,fields)||type,point:pt,distance:ll.distanceTo(pt)});});}
+ collect(mrtStationLayer,'Stasiun MRT',['nama_stasi','nama','station']);
+ collect(krlStationLayer,'Stasiun KRL',['station','nama_stasi','nama']);
+ collect(tjLayer,'Halte TransJakarta',['nama','nama_pengi','alamat']);
+ items.sort(function(a,b){return a.distance-b.distance;});
+ const nearest=items.slice(0,5); let successful=0;
+ showResult(name,'<p><b>Mencari akses jalan kaki ke transportasi umum terdekat…</b></p>');
+ for(const item of nearest){
+  let distance=item.distance,minutes=Math.max(1,Math.round(distance/80)),routed=false,line;
+  const modeColor=item.type.indexOf('MRT')>=0?'#2563eb':item.type.indexOf('KRL')>=0?'#dc2626':'#F28C28';
+  try{
+   const route=await pedestrianRoute({lat:ll.lat,lng:ll.lng},{lat:item.point.lat,lng:item.point.lng});
+   if(generation!==accessGeneration)return;
+   line=L.polyline(route.coords,{color:modeColor,weight:4,opacity:.95,lineCap:'round',lineJoin:'round'}).addTo(nearbyAccessLayer);
+   distance=route.distance||distance;minutes=route.minutes||minutes;routed=true;successful++;
+  }catch(err){
+   if(generation!==accessGeneration)return;
+   line=L.polyline([ll,item.point],{color:modeColor,weight:2.5,opacity:.9,dashArray:'6 6',lineCap:'round'}).addTo(nearbyAccessLayer);
+  }
+  const d=distance<1000?Math.round(distance)+' m':(distance/1000).toFixed(2)+' km';
+  line.bindTooltip(escapeHTML(d+' · ± '+minutes+' menit berjalan kaki'),{permanent:true,direction:'center',className:'access-distance-label',opacity:1});
+  item.walkDistance=distance;item.walkMinutes=minutes;item.routed=routed;
+ }
+ const near=nearest.map(function(item){const d=item.walkDistance||item.distance,dist=d<1000?Math.round(d)+' m':(d/1000).toFixed(2)+' km';const color=item.type.indexOf('MRT')>=0?'#2563eb':item.type.indexOf('KRL')>=0?'#dc2626':'#F28C28';return '<div class="near-item" style="border-left:4px solid '+color+';padding-left:10px;margin-left:1px"><b>'+escapeHTML(item.type+' · '+item.name)+'</b><small>Jarak '+(item.routed?'rute jalan kaki':'garis penghubung perkiraan')+': ± '+dist+'<br>Perkiraan berjalan kaki: ± '+item.walkMinutes+' menit</small></div>';}).join('');
+ const note='Warna garis mengikuti moda transportasi: oranye untuk TransJakarta, biru untuk MRT, dan merah untuk KRL. Garis penuh menunjukkan rute jalan kaki yang berhasil dihitung; garis putus-putus menunjukkan penghubung perkiraan saat rute jalan kaki tidak berhasil dihitung.';
+ showResult(name,'<p><b>Akses transportasi umum terdekat</b></p>'+(near||'<p>Data titik transportasi umum belum tersedia.</p>')+'<p><small>'+note+'</small></p>'+destinationModePills('')+mapsTransitButton()+'<button class="route-button" onclick="clearNearbyAccess()">Sembunyikan Garis Akses</button>');
+}
+function clearNearbyAccess(){accessGeneration++;nearbyAccessLayer.clearLayers();closeResult();}
+
+/* ================= HITUNG TRANSPORTASI TERDEKAT ================= */
+function nearestTransport(ll){
+ const all=[];
+
+ function collect(layer,type,fieldCandidates){
+  layer.eachLayer(function(l){
+   if(!l.getLatLng)return;
+   const p=(l.feature&&l.feature.properties)||{};
+   const point=l.getLatLng();
+   const distance=ll.distanceTo(point);
+   const name=getField(p,fieldCandidates)||type;
+   all.push({type:type,name:name,distance:distance,lat:point.lat,lng:point.lng});
+  });
+ }
+
+ collect(mrtStationLayer,'Stasiun MRT',['nama_stasi','nama','station']);
+ collect(krlStationLayer,'Stasiun KRL',['station','nama_stasi','nama']);
+ collect(tjLayer,'Halte TransJakarta',['nama','nama_pengi','alamat']);
+
+ all.sort(function(a,b){return a.distance-b.distance;});
+
+ if(!all.length)return '<p>Data titik transportasi umum belum tersedia.</p>';
+
+ return all.slice(0,5).map(function(item){
+  const distance=item.distance<1000?
+   Math.round(item.distance)+' m':(item.distance/1000).toFixed(2)+' km';
+  const minutes=Math.max(1,Math.round(item.distance/80));
+  return '<div class="near-item"><b>'+escapeHTML(item.type+' · '+item.name)+'</b>'+
+   '<small>Jarak garis lurus: ± '+distance+
+   '<br>Perkiraan berjalan kaki: ± '+minutes+' menit</small></div>';
+ }).join('');
+}
+
+/* ================= LOKASI PENGGUNA ================= */
+let userLocationMarker=null;
+let manualLocationMode=false;
+
+function manualLocationButton(){
+ return '<button class="route-button" onclick="startManualLocation()">Tentukan titik awal pada peta</button>';
+}
+function startManualLocation(){
+ manualLocationMode=true;
+ map.closePopup();
+ map.getContainer().style.cursor='crosshair';
+ showResult('Tentukan titik awal', '<p>Mode pemilihan lokasi manual aktif. Klik satu titik pada peta untuk menandai lokasi awal perjalananmu.</p><button class="route-button" onclick="cancelManualLocation()">Batal memilih titik</button>');
+}
+function cancelManualLocation(){
+ manualLocationMode=false;
+ map.getContainer().style.cursor='';
+ closeResult();
+}
+map.on('click',function(e){
+ if(!manualLocationMode)return;
+ manualLocationMode=false;
+ map.getContainer().style.cursor='';
+ currentRouteOrigin=e.latlng;
+ if(userLocationMarker)map.removeLayer(userLocationMarker);
+ userLocationMarker=L.circleMarker(currentRouteOrigin,{
+  radius:10,color:'#fff',weight:3,fillColor:'#2f78c4',fillOpacity:1
+ }).addTo(map).bindPopup('Titik awal yang kamu pilih');
+ userLocationMarker.bindTooltip('Titik awal',{direction:'top',permanent:true});
+ if(currentDestination){
+  showResult('Titik awal berhasil ditentukan',
+   '<p>Lokasi awal manual sudah ditandai pada peta. Kamu dapat melanjutkan pencarian akses menuju <b>'+escapeHTML(currentDestinationName)+'</b>.</p>'+
+   '<button class="route-button" onclick="findExternalStations()">Cari akses transportasi</button> '+mapsTransitButton());
+ }else{
+  showResult('Titik awal berhasil ditentukan',
+   '<p>Lokasi awal manual sudah ditandai. Sekarang pilih destinasi bersejarah untuk melihat pilihan akses transportasi.</p>');
+ }
+});
+
+function locationErrorMessage(err){
+ if(err&&err.code===1)return 'Izin lokasi ditolak. Klik ikon pengaturan situs di sebelah alamat website, ubah izin Lokasi menjadi Izinkan, lalu muat ulang halaman.';
+ if(err&&err.code===2)return 'Posisi perangkat tidak dapat ditentukan. Periksa layanan lokasi perangkat dan koneksi internet, lalu coba lagi.';
+ if(err&&err.code===3)return 'Permintaan lokasi melewati batas waktu. Coba lagi di tempat dengan sinyal GPS atau jaringan yang lebih baik.';
+ return 'Lokasi perangkat belum dapat diperoleh. Periksa izin lokasi browser dan pengaturan lokasi perangkat.';
+}
+function setMyLocation(){
+ const secureLocationContext=window.isSecureContext||
+  location.hostname==='localhost'||location.hostname==='127.0.0.1';
+ if(!secureLocationContext){
+  showResult('Lokasi GPS memerlukan HTTPS',
+   '<p>Halaman ini sedang dibuka sebagai file lokal. Browser biasanya membatasi GPS pada file lokal. Buka website melalui HTTPS (misalnya setelah dipublikasikan di GitHub Pages) atau localhost agar Lokasi Saya dapat bekerja.</p>'+manualLocationButton());
+  return;
+ }
+ if(!navigator.geolocation){
+  showResult('Lokasi tidak tersedia',
+   '<p>Browser ini tidak menyediakan fitur geolokasi.</p>'+manualLocationButton());
+  return;
+ }
+ showResult('Lokasi Saya','<p>Mengambil lokasi perangkat… izinkan akses lokasi pada browser jika diminta.</p>');
+ navigator.geolocation.getCurrentPosition(function(pos){
+  currentRouteOrigin=L.latLng(pos.coords.latitude,pos.coords.longitude);
+  if(userLocationMarker)map.removeLayer(userLocationMarker);
+  userLocationMarker=L.circleMarker(currentRouteOrigin,{radius:10,color:'#fff',weight:3,fillColor:'#2f78c4',fillOpacity:1}).addTo(map).bindPopup('Lokasi Saya');
+  userLocationMarker.bindTooltip('Lokasi Saya',{direction:'top',permanent:true});
+  map.setView(currentRouteOrigin,15,{animate:true});
+  if(currentDestination){
+   showResult('Lokasi Saya tersimpan','<p>Lokasi perangkat berhasil ditemukan. Kamu dapat mencari akses menuju <b>'+escapeHTML(currentDestinationName)+'</b>.</p>'+mapsTransitButton());
+  }else{
+   showResult('Lokasi Saya tersimpan','<p>Lokasi perangkat berhasil ditemukan. Sekarang pilih destinasi bersejarah untuk melihat pilihan akses transportasi.</p>');
+  }
+ },function(err){
+  showResult('Lokasi belum bisa diakses','<p>'+escapeHTML(locationErrorMessage(err))+'</p>'+manualLocationButton());
+ },{enableHighAccuracy:true,timeout:20000,maximumAge:30000});
+}
+function openGoogleMapsTransit(){
+ if(!currentDestination){showResult('Pilih destinasi dahulu','<p>Pilih destinasi bersejarah sebelum membuka rute.</p>');return;}
+ const destination=currentDestination.lat+','+currentDestination.lng;
+ const origin=currentRouteOrigin?(currentRouteOrigin.lat+','+currentRouteOrigin.lng):'';
+ const url='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(destination)+(origin?'&origin='+encodeURIComponent(origin):'')+'&travelmode=transit';
+ window.open(url,'_blank','noopener');
+}
+function mapsTransitButton(){
+ return '<button class="route-button" onclick="openGoogleMapsTransit()">Buka rute di Google Maps</button>';
+}
+
+let currentRouteOrigin=null;
+let currentDestination=null;
+let currentDestinationName='';
+function routeToNearest(lat,lng,name){
+ if(!currentRouteOrigin){showResult('Titik awal belum tersedia','<p>Fitur akses dari lokasi pengguna tidak digunakan. Pilih destinasi untuk melihat titik transportasi umum terdekat.</p>');return;}
+ showRouteOnMap(currentRouteOrigin,L.latLng(lat,lng),name);
+}
+function startTransitRoute(){
+ if(!currentDestination){showResult('Pilih destinasi dahulu','<p>Pilih nama destinasi pada sidebar atau cari destinasi melalui kolom pencarian.</p>');return;}
+ if(currentRouteOrigin){findExternalStations();return;}
+ const secureLocationContext=window.isSecureContext||
+  location.hostname==='localhost'||location.hostname==='127.0.0.1';
+ if(!secureLocationContext||!navigator.geolocation){
+  showResult('Tentukan titik awal perjalanan',
+   '<p>GPS browser memerlukan HTTPS atau localhost. Kamu dapat memilih titik awal secara manual pada peta.</p>'+manualLocationButton());
+  return;
+ }
+ showResult('Rute ke '+currentDestinationName,'<p>Mengambil lokasi perangkat… izinkan akses lokasi pada browser.</p>');
+ navigator.geolocation.getCurrentPosition(function(pos){
+  currentRouteOrigin=L.latLng(pos.coords.latitude,pos.coords.longitude);
+  if(userLocationMarker)map.removeLayer(userLocationMarker);
+  userLocationMarker=L.circleMarker(currentRouteOrigin,{radius:10,color:'#fff',weight:3,fillColor:'#2f78c4',fillOpacity:1}).addTo(map).bindPopup('Lokasi kamu');
+  map.fitBounds(L.latLngBounds(currentRouteOrigin,currentDestination).pad(.15));
+  findExternalStations();
+ },function(err){
+  showResult('Lokasi belum bisa diakses','<p>'+escapeHTML(locationErrorMessage(err))+'</p>'+manualLocationButton());
+ },{enableHighAccuracy:true,timeout:20000,maximumAge:30000});
+}
+function nearestFeaturePoint(layer,ll,type){
+ let best=null;
+ layer.eachLayer(function(l){
+  if(!l.getLatLng)return;
+  const p=(l.feature&&l.feature.properties)||{};
+  const pt=l.getLatLng();
+  const d=ll.distanceTo(pt);
+  const name=getField(p,['nama_stasi','nama','station','NAMA','nama_pengi','halte','nama_halte'])||type;
+  const corridor=getField(p,['koridor','Koridor','no_koridor','rute','route','kode_koridor']);
+  if(!best||d<best.distance)best={name:name,lat:pt.lat,lng:pt.lng,distance:d,type:type,corridor:corridor||''};
+ });
+ return best;
+}
+
+async function findExternalStations(){
+ if(!currentRouteOrigin||!currentDestination){showResult('Rute belum siap','<p>Aktifkan lokasi dan pilih destinasi terlebih dahulu.</p>');return;}
+ showResult('Menyusun tahapan perjalanan','<p>Mencari stasiun/halte awal dan titik turun lokal yang paling sesuai…</p>');
+ const lat=currentRouteOrigin.lat, lon=currentRouteOrigin.lng;
+ const query='[out:json][timeout:25];(node(around:25000,'+lat+','+lon+')[railway~"station|halt"];node(around:25000,'+lat+','+lon+')[public_transport="station"][train="yes"];node(around:10000,'+lat+','+lon+')[highway="bus_stop"][operator~"TransJakarta",i];node(around:10000,'+lat+','+lon+')[highway="bus_stop"][network~"TransJakarta",i];node(around:10000,'+lat+','+lon+')[public_transport~"platform|stop_position"][operator~"TransJakarta",i];node(around:10000,'+lat+','+lon+')[public_transport~"platform|stop_position"][network~"TransJakarta",i];);out body;';
+ try{
+  // Gunakan beberapa endpoint Overpass secara berurutan agar satu server yang sibuk
+  // tidak membuat fitur rute selalu gagal. POST juga menghindari URL query yang panjang.
+  let data=null, lastError=null;
+  const endpoints=[
+   'https://overpass-api.de/api/interpreter',
+   'https://overpass.kumi.systems/api/interpreter',
+   'https://overpass.private.coffee/api/interpreter'
+  ];
+  for(const endpoint of endpoints){
+   try{
+    const controller=new AbortController();
+    const timeoutId=setTimeout(()=>controller.abort(),18000);
+    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:'data='+encodeURIComponent(query),signal:controller.signal});
+    clearTimeout(timeoutId);
+    if(!response.ok)throw new Error('HTTP '+response.status+' dari '+endpoint);
+    const parsed=await response.json();
+    if(!parsed||!Array.isArray(parsed.elements))throw new Error('Respons data tidak valid dari '+endpoint);
+    data=parsed;break;
+   }catch(endpointError){lastError=endpointError;}
+  }
+  if(!data)throw new Error('Semua endpoint Overpass gagal. '+(lastError&&lastError.message?lastError.message:'Tidak ada respons'));
+  const items=(data.elements||[]).filter(e=>Number.isFinite(e.lat)&&Number.isFinite(e.lon)).map(function(e){
+   const t=e.tags||{}; const rail=t.railway==='station'||t.railway==='halt'||t.public_transport==='station';
+   const tj=!rail&&/transjakarta/i.test([t.operator,t.network,t.name,t.ref].filter(Boolean).join(' ')); if(!rail&&!tj)return null;
+   const pt=L.latLng(e.lat,e.lon);return {name:t.name||t['name:id']||(rail?'Stasiun KRL':'Halte TransJakarta'),type:rail?'Stasiun KRL':'Halte TransJakarta',lat:e.lat,lon:e.lon,distance:currentRouteOrigin.distanceTo(pt),isRail:rail,isTJ:tj,tags:t};
+  }).filter(Boolean);
+  const seen=new Set(), unique=items.filter(x=>{const k=x.type+'|'+x.name+'|'+x.lat+'|'+x.lon;if(seen.has(k))return false;seen.add(k);return true;});
+  const krlOrigin=unique.filter(x=>x.isRail).sort((a,b)=>a.distance-b.distance)[0]||null;
+  const tjOrigin=unique.filter(x=>x.isTJ&&x.distance<=2500).sort((a,b)=>a.distance-b.distance)[0]||null;
+  const origin=tjOrigin||krlOrigin;
+  if(!origin){showResult('Akses awal belum ditemukan','<p>OpenStreetMap belum menemukan stasiun KRL atau halte TransJakarta yang dapat dikenali di sekitar lokasi. Coba lagi atau periksa izin lokasi.</p>');return;}
+  const fmt=d=>d<1000?Math.round(d)+' m':(d/1000).toFixed(2)+' km', mins=d=>Math.max(1,Math.round(d/80));
+  const krl=nearestFeaturePoint(krlStationLayer,currentDestination,'Stasiun KRL');
+  const mrt=nearestFeaturePoint(mrtStationLayer,currentDestination,'Stasiun MRT');
+  const tj=nearestFeaturePoint(tjLayer,currentDestination,'Halte TransJakarta');
+  const candidates=[krl&&{mode:'KRL',p:krl},mrt&&{mode:'MRT',p:mrt},tj&&{mode:'TransJakarta',p:tj}].filter(Boolean).sort((a,b)=>a.p.distance-b.p.distance);
+  if(!candidates.length){showResult('Data akses lokal belum tersedia','<p>Tidak ada titik stasiun/halte pada layer lokal untuk destinasi ini.</p>');return;}
+  let target=candidates[0];
+  // Jangan memilih MRT secara otomatis bila stasiun KRL lokal masih dekat dan hampir sama jaraknya.
+  if(krl&&krl.distance<=1200&&krl.distance<=(mrt?mrt.distance:Infinity)+250&&krl.distance<=(tj?tj.distance:Infinity)+250)target={mode:'KRL',p:krl};
+  else if(mrt&&mrt.distance<=1400&&mrt.distance<(krl?krl.distance:Infinity)&&mrt.distance<=(tj?tj.distance:Infinity))target={mode:'MRT',p:mrt};
+  else if(tj&&tj.distance<=800&&tj.distance<(krl?krl.distance:Infinity)&&tj.distance<(mrt?mrt.distance:Infinity))target={mode:'TransJakarta',p:tj};
+  else if(krl)target={mode:'KRL',p:krl};
+  const targetName=target.p.name, targetLat=target.p.lat, targetLng=target.p.lng;
+  const isBogor=isBogorOrigin(lat,lon)||/bogor|cilebut|bojong gede|citayam|depok|pondok cina|universitas indonesia/i.test(origin.name+' '+(origin.tags&&origin.tags['addr:city']||''));
+  const steps=[];
+  steps.push('<div class="near-item"><b>1. Dari lokasi kamu → '+escapeHTML(origin.name)+'</b><small>'+escapeHTML(origin.type)+' yang teridentifikasi paling dekat. Jarak garis lurus ±'+fmt(origin.distance)+'; perkiraan jalan kaki ±'+mins(origin.distance)+' menit.'+(origin.isTJ?' Halte TransJakarta diprioritaskan karena ditemukan dalam radius 2,5 km.':'')+'</small></div>');
+  if(target.mode==='KRL'){
+   if(isBogor && /GONDANGDIA|JUANDA|SAWAH BESAR|MANGGA BESAR|JAYAKARTA|JAKARTA KOTA/i.test(targetName)){
+    steps.push('<div class="near-item"><b>2. Naik KRL lintas Bogor arah Jakarta Kota</b><small>Tetap di KRL sampai Stasiun <b>'+escapeHTML(targetName)+'</b>, yang dipilih sebagai titik turun lokal terdekat.</small></div>');
+   }else if(isBogor){
+    steps.push('<div class="near-item"><b>2. Naik KRL menuju Stasiun Manggarai</b><small>Di Manggarai, pindah ke layanan KRL yang melayani <b>'+escapeHTML(targetName)+'</b>. Periksa papan tujuan/peron untuk memastikan lintas yang benar.</small></div><div class="near-item"><b>3. Turun di '+escapeHTML(targetName)+'</b><small>Gunakan stasiun ini sebagai titik akses lokal ke destinasi.</small></div>');
+   }else{
+    steps.push('<div class="near-item"><b>2. Lanjutkan dengan KRL menuju '+escapeHTML(targetName)+'</b><small>Gunakan lintas dan stasiun transit sesuai informasi operator. File WebGIS ini tidak memiliki jadwal atau seluruh relasi lintas KRL, jadi perpindahan antarlintas tidak diklaim sebagai rute real-time.</small></div>');
+   }
+  }else if(target.mode==='MRT'){
+   if(origin.isRail){
+    steps.push('<div class="near-item"><b>2. Naik KRL menuju Stasiun Manggarai</b><small>Untuk akses dari lintas Bogor, Manggarai menjadi titik perpindahan menuju kawasan Sudirman.</small></div><div class="near-item"><b>3. Transit di Manggarai, lanjut KRL menuju Stasiun Sudirman</b><small>Ikuti papan tujuan/peron KRL yang melayani Sudirman.</small></div><div class="near-item"><b>4. Jalan kaki ke MRT Dukuh Atas BNI</b><small>Ikuti petunjuk integrasi antarmoda dari Stasiun Sudirman menuju kawasan Dukuh Atas.</small></div>');
+   }else{
+    steps.push('<div class="near-item"><b>2. Menuju MRT Dukuh Atas BNI</b><small>Gunakan akses angkutan umum setempat menuju kawasan Dukuh Atas, lalu ikuti petunjuk masuk stasiun.</small></div>');
+   }
+   if(!/Dukuh Atas/i.test(targetName)){
+    const dir=/Bundaran HI|Bank DKI/i.test(targetName)?'arah Bundaran HI Bank DKI':/Setiabudi|Bendungan Hilir|Istora|Senayan/i.test(targetName)?'arah Lebak Bulus':'arah stasiun tujuan';
+    steps.push('<div class="near-item"><b>5. Naik MRT menuju '+escapeHTML(targetName)+'</b><small>Dari Dukuh Atas, ikuti arah '+dir+' dan turun di stasiun tersebut.</small></div>');
+   }else steps.push('<div class="near-item"><b>5. Tiba di MRT Dukuh Atas BNI</b><small>Tidak perlu naik MRT lagi untuk titik turun ini.</small></div>');
+  }else{
+   const c=target.p.corridor||getField(target.p,['KORIDOR','koridor','no_koridor','rute','kode_koridor']);
+   steps.push('<div class="near-item"><b>2. Akses lokal TransJakarta: '+escapeHTML(targetName)+'</b><small>'+(c?'Data halte mencatat koridor/rute '+escapeHTML(c)+'. ':'')+'WebGIS belum memiliki jaringan urutan halte dan relasi seluruh koridor, jadi tidak akan mengarang nomor koridor atau mengklaim rute langsung dari asal. Jika perlu koneksi yang lebih dapat dipastikan, gunakan titik KRL lokal terdekat.</small></div>');
+  }
+  steps.push('<div class="near-item"><b>'+(steps.length+1)+'. Dari '+escapeHTML(targetName)+' → '+escapeHTML(currentDestinationName)+'</b><small>Jarak garis lurus ±'+fmt(target.p.distance)+'; estimasi jalan kaki ±'+mins(target.p.distance)+' menit. Jarak pedestrian aktual dapat berbeda.</small></div>');
+  if(activeRouteLayer)map.removeLayer(activeRouteLayer);
+  const a=L.latLng(targetLat,targetLng), b=currentDestination;
+  const line=L.polyline([a,b],{color:'#e11d48',weight:6,opacity:.95,lineCap:'round',lineJoin:'round',dashArray:'8 7'});
+  const markers=[L.circleMarker(a,{radius:7,color:'#fff',weight:2,fillColor:'#e11d48',fillOpacity:1}),L.circleMarker(b,{radius:8,color:'#fff',weight:2,fillColor:'#991b1b',fillOpacity:1})];
+  activeRouteLayer=L.featureGroup([line].concat(markers)).addTo(map);map.fitBounds(L.latLngBounds([a,b]).pad(.2));
+  showResult('Tahapan perjalanan: '+escapeHTML(currentDestinationName),'<p><b>Tujuan:</b> '+escapeHTML(currentDestinationName)+'</p>'+steps.join('')+'<p><small>Garis merah hanya menunjukkan akses lokal dari titik turun di Jakarta Pusat menuju destinasi. Tahapan antarmoda merupakan rekomendasi berdasarkan pola jaringan umum dan data titik, bukan jadwal real-time. Data file ini belum mencakup seluruh hubungan koridor TransJakarta maupun jadwal KRL, sehingga perpindahan yang tidak dapat diverifikasi tidak akan diklaim sebagai rute pasti.</small></p><button class="route-button" onclick="showLocalAccessRoute(\''+escapeHTML(targetName).replace(/'/g,"\\'")+'\','+targetLat+','+targetLng+')">Tampilkan akses lokal di peta</button> <button class="route-button" onclick="clearDisplayedRoute()">Hapus garis lokal</button>');
+ }catch(err){
+  console.error('WebGIS route lookup failed:',err);
+  const detail=(err&&err.message)?err.message:'Kesalahan tidak diketahui';
+  showResult('Data transportasi belum dapat dimuat',
+   '<p>WebGIS sudah mencoba beberapa server data OpenStreetMap, tetapi semuanya gagal merespons.</p>'+ 
+   '<p><b>Kemungkinan penyebab:</b> koneksi internet, server data sedang sibuk, atau browser memblokir permintaan lintas situs.</p>'+ 
+   '<p><small>Detail teknis: '+escapeHTML(detail)+'</small></p>'+ 
+   '<p>Pastikan WebGIS dibuka melalui HTTPS atau localhost, lalu coba lagi. Jika pesan ini muncul saat file dibuka langsung sebagai <code>file://</code>, jalankan melalui Live Server/localhost.</p>'+ 
+   '<button class="route-button" onclick="findExternalStations()">Coba lagi</button>');
+ }
+}
+function showLocalAccessRoute(name,lat,lng){
+ if(!currentDestination){showResult('Destinasi belum dipilih','Pilih destinasi terlebih dahulu.');return;}
+ const start=L.latLng(lat,lng);
+ const end=currentDestination;
+ if(activeRouteLayer)map.removeLayer(activeRouteLayer);
+ const line=L.polyline([start,end],{color:'#e11d48',weight:6,opacity:.95,lineCap:'round',lineJoin:'round',dashArray:'8 7'});
+ const startMarker=L.circleMarker(start,{radius:7,color:'#fff',weight:2,fillColor:'#e11d48',fillOpacity:1});
+ const endMarker=L.circleMarker(end,{radius:8,color:'#fff',weight:2,fillColor:'#991b1b',fillOpacity:1});
+ activeRouteLayer=L.featureGroup([line,startMarker,endMarker]).addTo(map);
+ map.fitBounds(L.latLngBounds([start,end]).pad(.2));
+ const distance=end.distanceTo(start);
+ const fmt=distance<1000?Math.round(distance)+' m':(distance/1000).toFixed(2)+' km';
+ showResult('Akses lokal di Jakarta Pusat',
+  '<div class="near-item"><b>Mulai: '+escapeHTML(name)+'</b><small>Titik turun KRL yang direkomendasikan untuk akses lokal.</small></div>'+
+  '<div class="near-item"><b>Tujuan: '+escapeHTML(currentDestinationName)+'</b><small>Jarak garis lurus: '+fmt+'. Garis putus-putus hanya penunjuk kedekatan, bukan jalur pedestrian aktual.</small></div>'+
+  '<p><small>Petunjuk angkutan umum antarkota dan jadwal tidak digambar sebagai garis pada peta ini.</small></p>'+
+  '<button class="route-button" onclick="clearDisplayedRoute()">Hapus garis lokal</button>');
+}
+
+function showTransitMode(mode){
+ if(!currentRouteOrigin||!currentDestination){showResult('Rute belum siap','<p>Cari destinasi dan aktifkan lokasi terlebih dahulu.</p>');return;}
+ const fmt=m=>m.distance<1000?Math.round(m.distance)+' m':(m.distance/1000).toFixed(2)+' km';
+ const mins=m=>Math.max(1,Math.round(m.distance/80));
+ const corridorText=m=>m.corridor?'Koridor/rute: '+escapeHTML(m.corridor):'Informasi koridor tidak tersedia pada atribut data halte';
+ let steps=[];
+ let points=[];
+ let routeTitle=mode;
+ if(mode==='Kombinasi'){
+  // Model kombinasi: akses awal ke MRT, berjalan kaki ke halte TJ terdekat dari stasiun MRT,
+  // lalu berjalan kaki dari halte TJ terdekat ke destinasi. Ini belum mengasumsikan koneksi rute transit.
+  const originMRT=nearestFeaturePoint(mrtStationLayer,currentDestination,'Stasiun MRT');
+  const interchangeTJ=originMRT?nearestFeaturePoint(tjLayer,L.latLng(originMRT.lat,originMRT.lng),'Halte TransJakarta'):null;
+  const destinationTJ=nearestFeaturePoint(tjLayer,currentDestination,'Halte TransJakarta');
+  if(!originMRT||!interchangeTJ||!destinationTJ){showResult('Data kombinasi belum tersedia','<p>Data stasiun MRT atau halte TransJakarta belum cukup untuk menyusun tahapan akses.</p>');return;}
+  steps.push('<div class="near-item"><b>1. Titik akses MRT lokal: '+escapeHTML(originMRT.name)+'</b><small>Stasiun MRT ini dipilih sebagai titik acuan lokal terdekat dengan destinasi.</small></div>');
+  steps.push('<div class="near-item"><b>2. Dari stasiun MRT → halte TransJakarta '+escapeHTML(interchangeTJ.name)+'</b><small>Berjalan kaki sekitar '+fmt(interchangeTJ)+' dari stasiun MRT terpilih · ±'+mins(interchangeTJ)+' menit.</small><small>'+corridorText(interchangeTJ)+'</small></div>');
+  steps.push('<div class="near-item"><b>3. Dari halte TransJakarta → sekitar '+escapeHTML(currentDestinationName)+'</b><small>Halte terdekat tujuan: '+escapeHTML(destinationTJ.name)+' · jarak garis lurus '+fmt(destinationTJ)+' · perkiraan jalan kaki ±'+mins(destinationTJ)+' menit.</small><small>'+corridorText(destinationTJ)+'</small></div>');
+  points.push(L.latLng(originMRT.lat,originMRT.lng),L.latLng(interchangeTJ.lat,interchangeTJ.lng),L.latLng(destinationTJ.lat,destinationTJ.lng),currentDestination);
+  routeTitle='Kombinasi MRT + TransJakarta';
+ }else{
+  const layer=mode==='TransJakarta'?tjLayer:mode==='MRT'?mrtStationLayer:krlStationLayer;
+  const type=mode==='TransJakarta'?'Halte TransJakarta':mode==='MRT'?'Stasiun MRT':'Stasiun KRL';
+  const start=nearestFeaturePoint(layer,currentRouteOrigin,type);
+  const end=nearestFeaturePoint(layer,currentDestination,type);
+  if(!start||!end){showResult('Data moda belum tersedia','<p>Tidak ditemukan data titik untuk moda ini pada layer yang tersedia.</p>');return;}
+  steps.push('<div class="near-item"><b>1. Lokasi kamu → '+escapeHTML(start.name)+'</b><small>Berjalan kaki sekitar '+fmt(start)+' · ±'+mins(start)+' menit.</small><small>'+corridorText(start)+'</small></div>');
+  steps.push('<div class="near-item"><b>2. Titik turun terdekat dari tujuan: '+escapeHTML(end.name)+'</b><small>Jarak ke destinasi '+fmt(end)+' · perkiraan jalan kaki ±'+mins(end)+' menit.</small><small>'+corridorText(end)+'</small></div>');
+  points.push(L.latLng(start.lat,start.lng),L.latLng(end.lat,end.lng),currentDestination);
+ }
+ if(activeRouteLayer)map.removeLayer(activeRouteLayer);
+ const line=L.polyline(points,{color:'#e11d48',weight:6,opacity:.95,lineCap:'round',lineJoin:'round'});
+ const markers=points.slice(1,-1).map(function(pt){return L.circleMarker(pt,{radius:7,color:'#fff',weight:2,fillColor:'#e11d48',fillOpacity:1});});
+ markers.push(L.circleMarker(currentDestination,{radius:8,color:'#fff',weight:2,fillColor:'#991b1b',fillOpacity:1}));
+ activeRouteLayer=L.featureGroup([line].concat(markers)).addTo(map);
+ map.fitBounds(L.latLngBounds(points).pad(.18));
+ showResult('Tahapan akses: '+routeTitle,'<p><b>Tujuan:</b> '+escapeHTML(currentDestinationName)+'</p>'+steps.join('')+'<p><small>Jarak dihitung sebagai jarak garis lurus dan waktu jalan kaki adalah perkiraan (asumsi ±80 m/menit), bukan navigasi pedestrian sebenarnya. Garis merah hanya menunjukkan tahapan akses lokal di Jakarta Pusat dan tidak menggambarkan perjalanan dari Bodetabek. Sistem belum memverifikasi apakah jalur MRT dan koridor TransJakarta tersebut benar-benar terhubung, arah perjalanan, halte perpindahan resmi, atau jadwal layanan. Informasi koridor hanya ditampilkan jika tersedia dalam atribut data halte.</small></p><button class="route-button" onclick="startTransitRoute()">Pilih moda lain</button> <button class="route-button" onclick="clearDisplayedRoute()">Hapus garis</button>');
+}
+function findNearbyTransport(){
+ if(!currentDestination){showResult('Pilih destinasi terlebih dahulu','<p>Pilih destinasi bersejarah terlebih dahulu untuk melihat akses transportasi umum terdekat.</p>');return;}
+ startTransitRoute();
+ return;
+ if(!navigator.geolocation){
+  showResult('Lokasi tidak tersedia','Browser ini tidak mendukung akses lokasi.');
+  return;
+ }
+
+ showResult('Mengambil lokasi','Mohon izinkan akses lokasi pada browser jika muncul permintaan izin.');
+
+ navigator.geolocation.getCurrentPosition(function(pos){
+  const ll=L.latLng(pos.coords.latitude,pos.coords.longitude);
+  currentRouteOrigin=ll;
+
+  openMap();
+  map.setView(ll,15);
+
+  if(userLocationMarker)map.removeLayer(userLocationMarker);
+  userLocationMarker=L.circleMarker(ll,{
+   radius:8,color:'#fff',weight:3,fillColor:'#326fe0',fillOpacity:1
+  }).addTo(map).bindPopup('Lokasi kamu').openPopup();
+
+  const near=nearestTransport(ll);
+  showResult('Akses transportasi dari lokasimu',
+   '<p>Lokasi perangkat berhasil ditemukan. Berikut halte atau stasiun yang paling dekat secara geografis.</p>'+
+   near+
+   '<p>Jarak dihitung garis lurus. Untuk memilih moda perjalanan menuju destinasi, gunakan tombol rute setelah mencari destinasi bersejarah.</p>');
+ },function(err){
+  let message='Lokasi belum bisa diakses. Izinkan akses lokasi pada browser lalu coba kembali.';
+  if(err&&err.code===err.PERMISSION_DENIED){
+   message='Izin lokasi ditolak. Aktifkan izin lokasi untuk situs ini di pengaturan browser, lalu coba kembali.';
+  }else if(err&&err.code===err.TIMEOUT){
+   message='Permintaan lokasi melewati batas waktu. Coba lagi di tempat dengan sinyal yang lebih baik.';
+  }
+  showResult('Lokasi belum bisa diakses',message);
+ },{enableHighAccuracy:true,timeout:15000,maximumAge:30000});
+}
+
+/* ================= PANEL HASIL ================= */
+function showResult(title,html){
+ map.closePopup();
+ const panel=document.getElementById('accessResult');
+ panel.innerHTML='<button class="close" onclick="closeResult()">Tutup ×</button>'+
+  '<h3>'+escapeHTML(title)+'</h3>'+html;
+ panel.style.display='block';
+}
+function closeResult(){
+ accessGeneration++;
+ document.getElementById('accessResult').style.display='none';
+}
+
+/* ================= PENGUKUR JARAK / RULER =================
+   Klik tombol ruler, lalu klik titik awal dan akhir di peta.
+   Hasil merupakan jarak garis lurus antara dua titik. */
+let measureActive=false;
+let measurePoints=[];
+let measureMarkers=[];
+let measureLine=null;
+
+function toggleMeasure(){
+ measureActive=!measureActive;
+ const button=document.getElementById('measureButton');
+ button.classList.toggle('active',measureActive);
+ button.title=measureActive?'Klik peta untuk mengukur; klik tombol lagi untuk selesai':'Ukur jarak';
+ map.getContainer().style.cursor=measureActive?'crosshair':'';
+
+ if(measureActive){
+  clearMeasurement();
+  showResult('Pengukur jarak',
+   '<p>Mode pengukuran aktif. Klik dua titik pada peta untuk mengukur jarak garis lurus.</p>');
+ }else{
+  map.getContainer().style.cursor='';
+ }
+}
+
+function clearMeasurement(){
+ measurePoints=[];
+ measureMarkers.forEach(function(marker){map.removeLayer(marker);});
+ measureMarkers=[];
+ if(measureLine){map.removeLayer(measureLine);measureLine=null;}
+}
+
+map.on('click',function(e){
+ if(!measureActive)return;
+
+ measurePoints.push(e.latlng);
+
+ const marker=L.circleMarker(e.latlng,{
+  radius:5,color:'#fff',weight:2,fillColor:'#d97706',fillOpacity:1
+ }).addTo(map);
+ measureMarkers.push(marker);
+
+ if(measurePoints.length===1){
+  showResult('Pengukur jarak','<p>Titik awal ditandai. Klik titik kedua untuk menyelesaikan pengukuran.</p>');
+ }else if(measurePoints.length===2){
+  const distance=measurePoints[0].distanceTo(measurePoints[1]);
+  measureLine=L.polyline(measurePoints,{
+   color:'#d97706',weight:3,dashArray:'7 5'
+  }).addTo(map);
+
+  const formatted=distance<1000?
+   Math.round(distance)+' meter':(distance/1000).toFixed(2)+' km';
+
+  showResult('Hasil pengukuran',
+   '<p>Jarak garis lurus antara dua titik: <b>'+formatted+'</b>.</p>'+
+   '<p>Pengukuran ini bukan jarak rute jalan atau jalur pedestrian.</p>'+
+   '<button class="action-btn" onclick="resetMeasure()">Ukur ulang</button> '+
+   '<button class="action-btn secondary" onclick="finishMeasure()">Selesai</button>');
+ }
+});
+
+function resetMeasure(){
+ clearMeasurement();
+ measureActive=true;
+ document.getElementById('measureButton').classList.add('active');
+ map.getContainer().style.cursor='crosshair';
+ showResult('Pengukur jarak','<p>Klik titik awal, kemudian klik titik akhir pada peta.</p>');
+}
+function finishMeasure(){
+ measureActive=false;
+ document.getElementById('measureButton').classList.remove('active');
+ map.getContainer().style.cursor='';
+}
+
+/* ================= EKSPOR GEOJSON =================
+   Setiap layer diekspor sebagai berkas terpisah. */
+function exportGeoJSON(){
+ const dataLayers=[
+  ['Destinasi_Wisata',tourismLayer],
+  ['Halte_TransJakarta',tjLayer],
+  ['Stasiun_MRT',mrtStationLayer],
+  ['Stasiun_KRL',krlStationLayer],
+  ['Jalur_MRT',mrtLineLayer],
+  ['Jalur_KRL',krlLineLayer],
+  ['Jalan',roadLayer],
+  ['Batas_Administrasi',boundaryLayer]
+ ];
+
+ dataLayers.forEach(function(item,index){
+  const geojson=item[1].toGeoJSON();
+  const blob=new Blob([JSON.stringify(geojson,null,2)],{
+   type:'application/geo+json'
+  });
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=item[0]+'.geojson';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  /* Beri waktu browser membaca URL sebelum dilepas */
+  setTimeout(function(){URL.revokeObjectURL(url);},1000);
+ });
+}
+
+/* ================= TAMPILAN AWAL ================= */
+try{
+ const bounds=tourismLayer.getBounds();
+ if(bounds.isValid())map.fitBounds(bounds.pad(.08));
+}catch(e){
+ map.setView([-6.1818,106.8272],13);
+}
+
+// Tampilkan peta secara langsung hanya jika parameter embed=1 digunakan.
+const jelitaUrlParams = new URLSearchParams(window.location.search);
+const jelitaPreviewMode = jelitaUrlParams.get('preview') === '1';
+if(jelitaUrlParams.get('page') === '2') document.body.classList.add('page-two');
+if(jelitaPreviewMode){
+ document.body.classList.add('preview-map');
+ // Mini-map tetap interaktif: bisa digeser, di-zoom, dan marker dipilih.
+ // Scroll wheel dimatikan agar scrolling halaman cerita tetap lancar.
+ map.scrollWheelZoom.disable();
+ map.dragging.enable();
+ map.doubleClickZoom.enable();
+ map.boxZoom.enable();
+ map.keyboard.enable();
+ map.touchZoom.enable();
+ if(map.hasLayer(boundaryLayer))map.removeLayer(boundaryLayer);
+}
+if (jelitaUrlParams.get('embed') === '1') {
+ document.body.classList.add('embedded-map');
+ openMap();
+ map.scrollWheelZoom.disable();
+ setTimeout(function(){
+  map.invalidateSize(true);
+  showAllTourism();
+  if(jelitaPreviewMode){
+   // Preview pada kartu hanya menampilkan basemap dan POI destinasi
+   // yang berasal langsung dari layer DestinasiSejarah WebGIS.
+   [tjLayer,mrtStationLayer,krlStationLayer,mrtLineLayer,krlLineLayer,roadLayer,boundaryLayer].forEach(function(layer){
+    if(map.hasLayer(layer))map.removeLayer(layer);
+   });
+   document.querySelectorAll('.leaflet-control-zoom').forEach(function(control){control.style.display='';});
+  }
+  const requestedDestination = jelitaUrlParams.get('destination');
+  if(requestedDestination){
+   const normalizedRequest = requestedDestination.trim().toLocaleLowerCase('id');
+   const targetFeature = destinationData.find(function(feature){
+    return tourismName(feature).trim().toLocaleLowerCase('id') === normalizedRequest;
+   });
+   if(targetFeature){
+    selectDestinationByName(tourismName(targetFeature));
+   }else if(!jelitaPreviewMode){
+    showResult('Destinasi tidak ditemukan', '<p>Nama destinasi dari StoryMap belum cocok dengan data WebGIS.</p>');
+   }
+  }
+ },450);
+}
+/* Perbarui ukuran peta saat jendela berubah */
+window.addEventListener('resize',function(){
+ if(document.getElementById('mapPage').style.display==='block'){
+  map.invalidateSize({pan:false});
+  if(map._popup)fitPopupIntoSafeArea(map._popup);
+ }
+});
+</script>
+</body>
+</html>

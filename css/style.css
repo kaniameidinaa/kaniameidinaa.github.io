@@ -1,0 +1,527 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Poppins:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --forest: #38271f;
+  --forest-deep: #2b1d17;
+  --cream: #f2ebdd;
+  --paper: #d8c5a5;
+  --ink: #38271f;
+  --muted: #594b40;
+  --gold: #c9a66b;
+  --header-height: 72px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-height); }
+body { margin: 0; color: var(--ink); background: var(--cream); font-family: "DM Sans", Arial, sans-serif; }
+.site-header { position: sticky; top: 0; z-index: 1000; min-height: var(--header-height); display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 5vw; background: rgba(56, 39, 31, .97); color: #f7f1e5; box-shadow: 0 5px 22px rgba(0,0,0,.12); }
+.brand { color: #f7f1e5; text-decoration: none; font-family: "Playfair Display", Georgia, serif; font-size: 1.7rem; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
+.brand span { color: var(--gold); }
+.main-nav { display: flex; align-items: center; gap: clamp(10px, 2vw, 28px); }
+.nav-link { color: #e9dcc8; text-decoration: none; font-size: .76rem; white-space: nowrap; padding: 27px 0 24px; border-bottom: 3px solid transparent; transition: .2s; }
+.nav-link:hover, .nav-link.active { color: #fff; border-color: var(--gold); }
+.menu-toggle { display: none; border: 0; background: transparent; color: white; font-size: 1.5rem; }
+.story-section { position: relative; min-height: 85vh; scroll-margin-top: var(--header-height); }
+.hero { min-height: calc(100vh - var(--header-height)); display: flex; align-items: center; overflow: hidden; color: #fff; background: radial-gradient(circle at 76% 34%, rgba(197,166,106,.38), transparent 23%), linear-gradient(120deg, #2b1d17 0%, #79543c 58%, #a88a63 100%); }
+.hero:before { content: ""; position: absolute; inset: 0; opacity: .22; background: linear-gradient(90deg, rgba(0,0,0,.5), transparent 80%), repeating-linear-gradient(135deg, transparent 0 35px, rgba(255,255,255,.06) 36px 37px); }
+.hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(43,29,23,.68), rgba(43,29,23,.05)); }
+.hero-content { position: relative; z-index: 1; max-width: 850px; padding: 10vh 10vw; }
+.eyebrow { margin: 0 0 18px; color: var(--gold); font-size: .72rem; font-weight: 700; letter-spacing: .2em; }
+.eyebrow.dark { color: #8a7047; }
+h1, h2 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-weight: 500; letter-spacing: -.035em; line-height: 1.08; }
+h1 { font-size: clamp(3rem, 7vw, 6.5rem); }
+h1 em { color: #e3c993; font-weight: 500; }
+.hero-lead { max-width: 570px; margin: 26px 0 35px; color: #f2ebdd; font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.8; }
+.scroll-cue { display: inline-flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font-size: .85rem; letter-spacing: .06em; }
+.scroll-cue span { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold); font-size: 1.2rem; }
+.hero-index { position: absolute; right: 6vw; bottom: 42px; color: #f3ead8; font-size: 1.1rem; letter-spacing: .1em; }
+.hero-index span { color: #d8c5a5; font-size: .8rem; }
+.content-section { padding: 110px 10vw; background: var(--cream); }
+.section-kicker { margin-bottom: 45px; color: #8a7047; font-size: .72rem; font-weight: 700; letter-spacing: .18em; }
+.section-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 7vw; max-width: 1250px; margin: auto; }
+h2 { font-size: clamp(2.5rem, 5vw, 4.8rem); }
+.section-lead { margin-top: 28px; font-size: 1.12rem; line-height: 1.85; color: #594b40; }
+.section-grid p:not(.eyebrow):not(.section-lead) { line-height: 1.85; color: #665448; }
+.visual-card { min-height: 470px; position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 26px; color: #fff; overflow: hidden; background: linear-gradient(145deg, #aa8b6b, #79543c 58%, #b19a70); }
+.visual-card:after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.58), transparent 55%); }
+.visual-label, .visual-caption { position: relative; z-index: 1; }
+.visual-label { font-size: .68rem; letter-spacing: .18em; }
+.visual-caption { max-width: 330px; font-family: "Playfair Display", Georgia, serif; font-size: 1.7rem; line-height: 1.25; }
+.visual-independence { background: linear-gradient(145deg, #9c8060, #79543c 58%, #38271f); }
+.place-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+
+.split-section { display: flex; align-items: center; justify-content: space-between; gap: 5vw; padding: 110px 10vw; color: #f5f0e6; background: linear-gradient(115deg, #38271f, #79543c); }
+.section-kicker.light { position: absolute; top: 55px; left: 10vw; color: #d2b77f; }
+.split-copy { max-width: 720px; padding-top: 30px; }
+.split-copy p:not(.eyebrow) { color: #e9dcc8; line-height: 1.9; }
+.split-number { color: #d3b77f; font-family: "Playfair Display", Georgia, serif; font-size: clamp(4rem, 10vw, 9rem); line-height: .9; text-align: right; }
+.split-number small { font-family: "DM Sans", Arial, sans-serif; font-size: .9rem; letter-spacing: .2em; }
+.map-section { display: grid; grid-template-columns: minmax(260px, 30%) 1fr; min-height: 90vh; color: #fff; background: #38271f; }
+.map-intro { align-self: center; padding: 70px 3vw 70px 7vw; }
+.map-intro .section-kicker { color: #d2b77f; margin-bottom: 45px; }
+.map-intro h2 { font-size: clamp(2.5rem, 4vw, 4rem); }
+.map-intro p:not(.eyebrow):not(.section-kicker) { color: #e9dcc8; line-height: 1.8; }
+.map-note { margin-top: 28px; padding-left: 14px; border-left: 2px solid var(--gold); font-size: .84rem; }
+.map-frame-wrap { min-height: 700px; padding: 30px 30px 30px 0; }
+.map-frame-wrap iframe { display: block; width: 100%; height: 100%; min-height: 650px; border: 0; border-radius: 5px; background: #e9e9e5; }
+.closing-section { display: flex; flex-direction: column; justify-content: center; min-height: 80vh; padding: 100px 10vw 35px; color: #f5f0e6; background: linear-gradient(130deg, #38271f, #2b1d17 75%); }
+.closing-inner { max-width: 850px; margin: auto; }
+.closing-inner h2 { font-size: clamp(3rem, 7vw, 6rem); }
+.closing-inner p:not(.eyebrow) { max-width: 650px; color: #e9dcc8; font-size: 1.08rem; line-height: 1.9; }
+.back-top { display: inline-block; margin-top: 20px; padding: 13px 20px; border: 1px solid var(--gold); color: #f5f0e6; text-decoration: none; }
+footer { padding-top: 30px; color: #c9b69d; font-size: .75rem; text-align: center; }
+@media (max-width: 900px) {
+  .site-header { padding: 0 5vw; }
+  .main-nav { gap: 12px; }
+  .nav-link { font-size: .68rem; }
+  .section-grid { gap: 4vw; }
+  .map-section { grid-template-columns: 1fr; }
+  .map-intro { padding: 75px 8vw 25px; }
+  .map-frame-wrap { padding: 15px 5vw 55px; min-height: 600px; }
+}
+@media (max-width: 680px) {
+  :root { --header-height: 62px; }
+  .site-header { min-height: var(--header-height); }
+  .menu-toggle { display: block; }
+  .main-nav { display: none; position: absolute; top: var(--header-height); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 6vw 15px; background: #38271f; }
+  .main-nav.open { display: flex; }
+  .nav-link { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .hero-content { padding: 9vh 8vw; }
+  .content-section, .split-section { padding: 85px 8vw; }
+  .section-grid { grid-template-columns: 1fr; gap: 35px; }
+  .visual-card { min-height: 300px; }
+  .split-section { display: block; }
+  .split-number { margin-top: 45px; text-align: left; }
+  .section-kicker.light { left: 8vw; }
+  .map-frame-wrap { min-height: 520px; }
+  .map-frame-wrap iframe { min-height: 500px; }
+}
+
+/* Revisi: peta selebar konten agar panel WebGIS tidak berdesakan. */
+.story-section {scroll-margin-top:0;}
+.map-section {display:block;padding:55px 5vw 45px;min-height:0;}
+.map-intro {padding:0;max-width:1000px;margin:0 0 24px;}
+.map-intro .section-kicker {margin-bottom:18px;}
+.map-intro h2 {font-size:clamp(2rem,4vw,3.5rem);}
+.map-intro .map-note {margin-top:12px;}
+.map-frame-wrap {padding:0;min-height:0;}
+.map-frame-wrap iframe {height:78vh;min-height:650px;border:1px solid #b08d57;}
+.map-external {display:inline-block;color:#f2ebdd;margin-top:12px;font-size:.85rem;}
+@media(max-width:680px){.map-section{padding:35px 4vw;}.map-frame-wrap iframe{min-height:580px;}.map-intro h2{font-size:2rem;}}
+
+.brand{display:inline-flex;align-items:center;gap:7px}.brand svg{width:37px;height:37px;flex-shrink:0}
+
+
+/* JELITA Story Cards: panel sejarah yang terbuka di bawah tombol destinasi */
+.place-explorer { margin-top: 26px; }
+.place-chips { display:flex; flex-wrap:wrap; gap:9px; margin-top:0; }
+.place-chip {
+  appearance:none; border:1px solid #cdbb9f; background:rgba(255,255,255,.20);
+  color:#594235; border-radius:999px; padding:10px 14px; font:500 .82rem "DM Sans",Arial,sans-serif;
+  display:inline-flex; align-items:center; gap:12px; cursor:pointer; transition:background .2s,border-color .2s,transform .2s,box-shadow .2s;
+}
+.place-chip span { color:#9a7548; font-size:1rem; line-height:1; font-weight:700; }
+.place-chip:hover { background:#e9ddc9; border-color:#a98250; transform:translateY(-1px); }
+.place-chip.is-active { background:#38271f; color:#f2ebdd; border-color:#38271f; box-shadow:0 5px 15px rgba(56,39,31,.16); }
+.place-chip.is-active span { color:#d8bd8d; }
+.split-section .place-chip { color:#f2ebdd; border-color:rgba(216,197,165,.55); background:rgba(255,255,255,.07); }
+.split-section .place-chip:hover { background:rgba(242,235,221,.16); }
+.split-section .place-chip.is-active { background:#f2ebdd; color:#38271f; border-color:#f2ebdd; }
+.split-section .place-chip.is-active span { color:#79543c; }
+
+.place-detail-panel { margin-top:22px; }
+.place-detail-panel[hidden] { display:none !important; }
+.place-detail-card {
+  display:grid; grid-template-columns:minmax(240px, .82fr) minmax(0,1.18fr);
+  overflow:hidden; border:1px solid #d7c7ae; border-radius:13px; background:#fffaf1;
+  box-shadow:0 14px 34px rgba(56,39,31,.13); animation:placeReveal .32s ease both;
+}
+@keyframes placeReveal { from {opacity:0; transform:translateY(10px)} to {opacity:1; transform:translateY(0)} }
+.place-detail-image-wrap { position:relative; min-height:100%; background:linear-gradient(145deg,#c3a17a,#79543c); overflow:hidden; }
+.place-detail-image { display:block; width:100%; height:100%; min-height:420px; object-fit:cover; }
+.place-image-credit { position:absolute; left:0; right:0; bottom:0; padding:22px 14px 12px; color:#fff8ed; font-size:.68rem; line-height:1.45; background:linear-gradient(transparent,rgba(34,23,17,.82)); }
+.place-image-credit a { color:#fff8ed; text-decoration:underline; text-underline-offset:2px; }
+.place-detail-image-wrap.image-unavailable { min-height:420px; display:grid; place-items:center; }
+.place-detail-image-wrap.image-unavailable:after { content:"Foto destinasi"; color:#fff8ed; font:500 1.2rem "Playfair Display",Georgia,serif; }
+.place-detail-content { padding:25px 28px 24px; color:#594b40; }
+.place-detail-topline { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+.place-era-label { display:inline-flex; align-items:center; border-radius:999px; padding:6px 10px; background:#eee2cf; color:#79543c; font-size:.67rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.place-close { border:0; background:#eee7dc; color:#594b40; border-radius:7px; padding:7px 10px; cursor:pointer; font:600 .76rem "DM Sans",Arial,sans-serif; }
+.place-close:hover { background:#e2d3bd; }
+.place-detail-content h3 { margin:0 0 16px; color:#38271f; font:600 clamp(1.65rem,2.6vw,2.35rem)/1.12 "Playfair Display",Georgia,serif; }
+.place-facts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 19px; }
+.place-fact { padding:11px 12px; border-left:2px solid #b08d57; background:#f5eee3; min-width:0; }
+.place-fact span { display:block; margin-bottom:5px; color:#967346; font-size:.62rem; font-weight:700; letter-spacing:.12em; }
+.place-fact strong { display:block; color:#594b40; font-size:.79rem; line-height:1.5; font-weight:600; }
+.place-detail-content h4 { margin:16px 0 6px; color:#79543c; font-size:.78rem; font-weight:700; letter-spacing:.04em; }
+.place-detail-content p { margin:0; color:#5f554b; font-size:.86rem; line-height:1.75; }
+.place-detail-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; margin-top:20px; padding-top:15px; border-top:1px solid #e6dac8; }
+.place-detail-actions a { font-size:.76rem; font-weight:600; text-decoration:none; }
+.place-map-link { display:inline-block; border-radius:7px; padding:10px 13px; background:#79543c; color:#fffaf1; }
+.place-map-link:hover { background:#5c3d2d; }
+.place-source-link { color:#79543c; text-decoration:underline !important; text-underline-offset:3px; }
+.visual-modern { background:linear-gradient(145deg,#b08d57,#79543c 55%,#38271f); }
+.post-independence-section { background:#f0e7d8; }
+.post-independence-section .visual-modern { min-height:470px; }
+@media(max-width:900px) {
+  .place-detail-card { grid-template-columns:1fr; }
+  .place-detail-image { height:290px; min-height:290px; }
+  .place-detail-image-wrap.image-unavailable { min-height:180px; }
+}
+@media(max-width:680px) {
+  .place-chip { font-size:.76rem; padding:9px 11px; }
+  .place-detail-content { padding:19px 17px 20px; }
+  .place-detail-image { height:230px; min-height:230px; }
+  .place-facts { grid-template-columns:1fr; }
+  .place-detail-content p { font-size:.82rem; }
+  .place-detail-actions { align-items:flex-start; flex-direction:column; }
+  .post-independence-section .visual-modern { min-height:280px; }
+}
+
+
+/* =========================================================
+   JELITA REVISI 08 — editorial visual, Poppins + Inter
+   ========================================================= */
+:root {
+  --header-height: 76px;
+  --font-display: "Poppins", "Arial", sans-serif;
+  --font-body: "Inter", "Arial", sans-serif;
+}
+html { scroll-padding-top: calc(var(--header-height) + 12px); }
+body { font-family: var(--font-body); }
+.site-header { min-height:var(--header-height); }
+.brand { font-family:var(--font-display); font-weight:800; letter-spacing:-.045em; }
+.nav-link { font-family:var(--font-display); font-weight:600; letter-spacing:-.02em; }
+h1,h2,h3,h4,.visual-caption,.split-number,.timeline-heading strong { font-family:var(--font-display); }
+h1,h2 { font-weight:800; letter-spacing:-.055em; line-height:1.04; }
+h1 { font-size:clamp(3.2rem,6.2vw,6.8rem); }
+h1 em { font-style:normal; font-weight:900; color:#e3bd79; }
+h2 { font-size:clamp(2.4rem,4.7vw,5rem); }
+.hero {
+  background-image:
+    linear-gradient(90deg,rgba(35,23,17,.88) 0%,rgba(48,31,22,.65) 48%,rgba(56,39,31,.18) 100%),
+    url("https://upload.wikimedia.org/wikipedia/commons/4/4f/COLLECTIE_TROPENMUSEUM_Gebouw_van_de_Postspaarbank_Weltevreden_TMnr_10014097.jpg");
+  background-size:cover;
+  background-position:center 48%;
+}
+.hero:before {
+  opacity:.18;
+  background:
+    radial-gradient(circle at 76% 22%,rgba(228,189,121,.24),transparent 25%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);
+}
+.hero-shade { background:linear-gradient(90deg,rgba(43,29,23,.28),rgba(43,29,23,.04)); }
+.hero-content { width:min(100%,1450px); max-width:none; padding:8vh 9vw; }
+.hero-content h1 { max-width:1080px; text-shadow:0 3px 20px rgba(0,0,0,.15); }
+.hero-lead { max-width:650px; font-size:clamp(1rem,1.35vw,1.18rem); }
+.hero-metrics { display:flex; flex-wrap:wrap; gap:12px; margin:34px 0 28px; }
+.hero-metrics div { min-width:142px; padding:12px 16px; border:1px solid rgba(232,210,170,.42); background:rgba(43,29,23,.32); backdrop-filter:blur(5px); }
+.hero-metrics strong { display:block; color:#e3bd79; font:800 1.55rem/1 var(--font-display); }
+.hero-metrics span { display:block; margin-top:6px; color:#f5ead7; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; }
+.hero-side-note { position:absolute; z-index:2; right:8vw; bottom:13vh; max-width:260px; padding:20px 22px; border-left:3px solid var(--gold); color:#fff5e5; background:rgba(43,29,23,.42); backdrop-filter:blur(5px); }
+.hero-side-note span { display:block; margin-bottom:10px; color:#e3bd79; font:700 .65rem var(--font-display); letter-spacing:.18em; }
+.hero-side-note strong { font:700 1.25rem/1.35 var(--font-display); }
+.hero-index { font-family:var(--font-display); font-weight:700; }
+
+.content-section { padding:clamp(76px,8vw,118px) 8vw; }
+.section-kicker { font-family:var(--font-display); font-weight:700; }
+.section-grid { max-width:1380px; grid-template-columns:minmax(0,1.02fr) minmax(360px,.98fr); align-items:center; gap:clamp(34px,5vw,82px); }
+.section-grid > div:first-child { min-width:0; }
+.section-grid p:not(.eyebrow):not(.section-lead) { font-size:.98rem; }
+.section-lead { font-size:1.08rem; }
+.visual-card {
+  min-height:500px;
+  border-radius:4px;
+  background-size:cover;
+  background-position:center;
+  box-shadow:0 18px 42px rgba(43,29,23,.17);
+}
+.visual-card:after { background:linear-gradient(0deg,rgba(33,22,17,.82),rgba(33,22,17,.04) 68%); }
+.visual-colonial {
+  background-image:url("https://upload.wikimedia.org/wikipedia/commons/4/45/Museum_Nasional_Indonesia.jpg");
+  background-position:center;
+}
+.visual-independence {
+  background-image:url("https://upload.wikimedia.org/wikipedia/commons/2/25/ProclamationMuseum.jpg");
+  background-position:center 45%;
+}
+.visual-modern {
+  background-image:url("https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Monumen_Nasional%2C_Jakarta%2C_Indonesia.jpg/960px-Monumen_Nasional%2C_Jakarta%2C_Indonesia.jpg");
+  background-position:center 40%;
+}
+.visual-image-tag { position:relative; z-index:2; display:inline-flex; align-self:flex-start; padding:8px 11px; color:#fff5e5; background:rgba(43,29,23,.58); font:700 .64rem var(--font-display); letter-spacing:.14em; }
+.visual-caption { max-width:440px; font-size:clamp(1.35rem,2.1vw,2.15rem); font-weight:700; letter-spacing:-.04em; line-height:1.2; }
+.place-explorer { margin-top:28px; }
+.place-chip { font-family:var(--font-display); font-weight:600; font-size:.78rem; padding:11px 15px; }
+.place-detail-panel { width:100%; }
+.full-width-detail { max-width:1380px; margin:34px auto 0; }
+.place-detail-card {
+  width:100%;
+  grid-template-columns:minmax(320px,.78fr) minmax(0,1.22fr);
+  min-height:460px;
+  border-radius:5px;
+  border-color:#d4c2a5;
+}
+.place-detail-image-wrap { min-height:460px; }
+.place-detail-image { min-height:460px; }
+.place-detail-content { padding:clamp(24px,3vw,42px); }
+.place-detail-content h3 { font-family:var(--font-display); font-weight:800; font-size:clamp(1.8rem,3vw,3rem); letter-spacing:-.055em; }
+.place-detail-content h4 { font-family:var(--font-display); font-size:.78rem; }
+.place-detail-content p { font-size:.9rem; line-height:1.85; }
+.place-era-label,.place-fact span { font-family:var(--font-display); }
+.place-close,.place-map-link,.place-detail-actions a { font-family:var(--font-display); }
+.place-facts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+
+.split-section {
+  display:block;
+  padding:clamp(82px,8vw,120px) 8vw 88px;
+  background:
+    linear-gradient(115deg,rgba(43,29,23,.96),rgba(101,67,47,.88)),
+    url("https://upload.wikimedia.org/wikipedia/commons/1/1f/Tampak_Depan_Museum_Kebangkitan_Nasional_%28Juni_2025%29_01.jpg") center/cover;
+}
+.split-layout { max-width:1380px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr); align-items:center; gap:clamp(34px,5vw,80px); }
+.split-copy { max-width:780px; padding-top:0; }
+.split-copy h2 { font-size:clamp(2.5rem,4.8vw,5rem); }
+.split-copy p:not(.eyebrow) { font-size:.98rem; }
+.split-visual {
+  min-height:480px; position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between;
+  padding:25px; color:#fff5e5; border:1px solid rgba(237,216,183,.35);
+  background:
+    linear-gradient(0deg,rgba(38,24,17,.85),rgba(38,24,17,.04) 72%),
+    url("https://upload.wikimedia.org/wikipedia/commons/1/1f/Tampak_Depan_Museum_Kebangkitan_Nasional_%28Juni_2025%29_01.jpg") center/cover;
+  box-shadow:0 18px 42px rgba(0,0,0,.18);
+}
+.split-visual-year { margin-top:auto; color:#f0ce8d; font:900 clamp(3.8rem,7vw,7rem)/.95 var(--font-display); letter-spacing:-.07em; }
+.split-visual-year small { display:block; margin-top:12px; font:700 .82rem var(--font-display); letter-spacing:.24em; }
+.split-visual-caption { max-width:320px; margin-top:20px; font:700 1.25rem/1.35 var(--font-display); }
+.section-kicker.light { position:static; margin:0 auto 42px; max-width:1380px; }
+.split-section .full-width-detail { margin-top:36px; }
+.split-section .place-detail-card { background:#fffaf1; }
+.split-section .story-gallery { color:#fff5e5; }
+.split-section .gallery-card { background:rgba(255,255,255,.09); border-color:rgba(239,219,187,.2); }
+.split-section .gallery-caption strong { color:#fff5e5; }
+.split-section .gallery-caption span { color:#dfc9a7; }
+.split-section .timeline-strip { border-color:rgba(239,219,187,.28); }
+.split-section .timeline-heading strong { color:#fff5e5; }
+.split-section .timeline-event { border-color:rgba(239,219,187,.25); background:rgba(255,255,255,.06); }
+.split-section .timeline-event b { color:#e3bd79; }
+.split-section .timeline-event span { color:#eadbc4; }
+
+.story-gallery { max-width:1380px; margin:58px auto 0; }
+.gallery-heading { display:flex; align-items:end; justify-content:space-between; gap:18px; margin-bottom:18px; }
+.gallery-heading span { color:#987747; font:700 .65rem var(--font-display); letter-spacing:.18em; }
+.gallery-heading h3 { margin:5px 0 0; color:var(--ink); font:800 clamp(1.2rem,2vw,1.75rem)/1.2 var(--font-display); letter-spacing:-.04em; }
+.split-section .gallery-heading h3 { color:#fff5e5; }
+.gallery-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.gallery-card { min-width:0; overflow:hidden; border:1px solid #ddcfb8; background:#fffaf1; }
+.gallery-photo-wrap { position:relative; height:clamp(150px,18vw,245px); overflow:hidden; background:linear-gradient(135deg,#b08d57,#38271f); }
+.gallery-photo { display:block; width:100%; height:100%; object-fit:cover; transition:transform .45s ease; }
+.gallery-card:hover .gallery-photo { transform:scale(1.045); }
+.gallery-photo-wrap.image-fallback:after { content:"JELITA · ARSIP VISUAL"; position:absolute; inset:0; display:grid; place-items:center; color:#fff5e5; font:700 .8rem var(--font-display); letter-spacing:.15em; }
+.gallery-caption { display:flex; flex-direction:column; gap:5px; padding:13px 14px 14px; }
+.gallery-caption strong { color:#38271f; font:700 .88rem/1.35 var(--font-display); }
+.gallery-caption span { color:#806d5b; font-size:.7rem; line-height:1.45; }
+.gallery-credit { margin-top:4px; color:#987747 !important; font-size:.64rem !important; }
+.gallery-credit a { color:inherit; text-decoration:underline; text-underline-offset:2px; }
+
+.timeline-strip { max-width:1380px; margin:48px auto 0; padding-top:25px; border-top:1px solid #d7c7ae; }
+.timeline-heading { display:flex; flex-direction:column; gap:5px; margin-bottom:18px; }
+.timeline-heading span { color:#987747; font:700 .62rem var(--font-display); letter-spacing:.18em; }
+.timeline-heading strong { color:#38271f; font-size:1.2rem; }
+.timeline-events { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.timeline-event { min-height:100px; padding:15px 16px; border:1px solid #dfd1bb; background:rgba(255,255,255,.34); }
+.timeline-event b { display:block; margin-bottom:8px; color:#8a6238; font:800 1.05rem var(--font-display); }
+.timeline-event span { color:#665448; font-size:.75rem; line-height:1.5; }
+.timeline-light .timeline-heading strong { color:#fff5e5; }
+
+.post-independence-section { background:#f0e7d8; }
+.post-independence-section .visual-modern { min-height:500px; }
+
+.map-intro h2,.closing-inner h2 { font-family:var(--font-display); font-weight:800; }
+.map-section { background:#38271f; }
+.map-intro .eyebrow { font-family:var(--font-display); }
+.closing-section {
+  position:relative;
+  overflow:hidden;
+  background:
+    linear-gradient(90deg,rgba(35,23,17,.93),rgba(43,29,23,.7) 62%,rgba(43,29,23,.32)),
+    url("https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Monumen_Nasional%2C_Jakarta%2C_Indonesia.jpg/960px-Monumen_Nasional%2C_Jakarta%2C_Indonesia.jpg") center 45%/cover;
+}
+.closing-inner { margin:0 auto; width:min(100%,1380px); }
+.closing-inner h2 { font-size:clamp(3rem,6vw,6.5rem); }
+.closing-stamp { position:absolute; right:8vw; bottom:13vh; padding:22px 25px; border:1px solid rgba(226,197,148,.55); color:#f7eddd; background:rgba(43,29,23,.45); }
+.closing-stamp span { display:block; margin-bottom:12px; color:#e3bd79; font:700 .65rem var(--font-display); letter-spacing:.18em; }
+.closing-stamp strong { font:800 1.35rem/1.3 var(--font-display); }
+
+@media(max-width:1000px) {
+  .hero-side-note { right:5vw; bottom:7vh; max-width:220px; }
+  .section-grid,.split-layout { grid-template-columns:minmax(0,1fr) minmax(300px,.9fr); gap:30px; }
+  .visual-card,.split-visual { min-height:400px; }
+}
+@media(max-width:760px) {
+  :root { --header-height:64px; }
+  .hero-content { padding:8vh 7vw; }
+  .hero-side-note { display:none; }
+  .hero-metrics div { min-width:112px; }
+  .content-section,.split-section { padding:78px 7vw; }
+  .section-grid,.split-layout { grid-template-columns:1fr; }
+  .visual-card,.split-visual { min-height:330px; }
+  .full-width-detail { margin-top:26px; }
+  .place-detail-card { grid-template-columns:1fr; }
+  .place-detail-image-wrap,.place-detail-image { min-height:270px; height:270px; }
+  .gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .timeline-events { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .closing-stamp { position:static; width:max-content; margin:0 7vw 40px auto; }
+}
+@media(max-width:480px) {
+  h1 { font-size:clamp(2.65rem,13vw,4rem); }
+  .hero-metrics { gap:7px; }
+  .hero-metrics div { min-width:calc(33.33% - 6px); padding:10px 8px; }
+  .hero-metrics strong { font-size:1.25rem; }
+  .hero-metrics span { font-size:.55rem; }
+  .gallery-grid { grid-template-columns:1fr 1fr; gap:8px; }
+  .gallery-photo-wrap { height:140px; }
+  .gallery-caption { padding:10px; }
+  .gallery-caption strong { font-size:.75rem; }
+  .timeline-events { grid-template-columns:1fr 1fr; }
+  .place-facts { grid-template-columns:1fr; }
+}
+
+.visual-card { background-color:#79543c; }
+
+.hero-image-credit { position:absolute; z-index:3; left:9vw; bottom:18px; max-width:65%; color:rgba(255,245,229,.78); font-size:.58rem; line-height:1.4; }
+.hero-image-credit a { color:#e3bd79; text-decoration:underline; text-underline-offset:2px; }
+.gallery-open { align-self:flex-start; margin-top:6px; padding:0; border:0; background:transparent; color:#8b6438; font:700 .7rem var(--font-display); cursor:pointer; }
+.gallery-open:hover { color:#38271f; text-decoration:underline; text-underline-offset:3px; }
+.split-section .gallery-open { color:#e3bd79; }
+.split-section .gallery-open:hover { color:#fff5e5; }
+.gallery-count { color:#987747; font:700 .62rem var(--font-display); letter-spacing:.14em; white-space:nowrap; }
+@media(max-width:760px) {
+  .hero-image-credit { left:7vw; bottom:12px; max-width:75%; font-size:.52rem; }
+  .hero-index { display:none; }
+}
+
+
+/* =========================================================
+   JELITA REVISI 09 — tipografi header lama, navigasi lebih jelas
+   ========================================================= */
+/* Kembalikan font serif lama hanya untuk judul/header utama tiap sesi. */
+.hero-content h1,
+.content-section h2,
+.split-copy h2,
+.map-intro h2,
+.closing-inner h2 {
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-weight: 500 !important;
+  letter-spacing: -.045em !important;
+  line-height: 1.06 !important;
+}
+.hero-content h1 em {
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 500 !important;
+  color: #e3c993 !important;
+}
+/* Menu tanpa angka dibuat sedikit lebih besar agar mudah dibaca. */
+.main-nav { gap: clamp(14px, 2.1vw, 32px); }
+.nav-link { font-size: .88rem; font-weight: 600; letter-spacing: -.015em; }
+@media (max-width: 1000px) {
+  .nav-link { font-size: .78rem; }
+}
+@media (max-width: 680px) {
+  .nav-link { font-size: .9rem; }
+}
+
+
+/* JELITA Versi 1 — kartu destinasi menggunakan peta POI WebGIS */
+.place-detail-map-wrap{
+  min-height:460px;
+  position:relative;
+  background:#e8e3d8;
+  overflow:hidden;
+}
+.place-detail-map-preview{
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:460px;
+  border:0;
+  background:#e8e3d8;
+}
+.place-map-preview-label{
+  position:absolute;
+  top:14px;
+  left:14px;
+  z-index:3;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 12px;
+  border:1px solid rgba(255,255,255,.65);
+  border-radius:4px;
+  background:rgba(56,39,31,.91);
+  color:#f2ebdd;
+  font:700 .64rem "DM Sans",Arial,sans-serif;
+  letter-spacing:.13em;
+  box-shadow:0 4px 14px rgba(35,24,18,.18);
+  pointer-events:none;
+}
+.place-map-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:#d9b875;
+  box-shadow:0 0 0 3px rgba(217,184,117,.22);
+}
+.place-map-expand{
+  position:absolute;
+  z-index:3;
+  right:14px;
+  bottom:14px;
+  display:inline-flex;
+  align-items:center;
+  padding:10px 13px;
+  border-radius:4px;
+  background:#38271f;
+  color:#f7f1e5;
+  text-decoration:none;
+  font:700 .75rem "DM Sans",Arial,sans-serif;
+  box-shadow:0 5px 18px rgba(35,24,18,.22);
+  transition:background .2s,transform .2s;
+}
+.place-map-expand:hover{background:#79543c;transform:translateY(-2px)}
+.place-detail-actions .place-map-link{font-weight:700}
+@media(max-width:760px){
+  .place-detail-map-wrap,.place-detail-map-preview{min-height:340px}
+}
+
+
+/* === JELITA Revisi 02: seluruh destinasi tampil berurutan per era === */
+.place-explorer{display:none !important}
+.era-story-list{display:block;margin:34px 0 12px}
+.era-story-heading{
+  margin:0 0 20px;padding:18px 22px;
+  border-left:3px solid var(--gold);
+  background:rgba(201,166,107,.12);
+}
+.era-story-heading span{
+  display:block;color:#8a7047;font:700 .68rem "DM Sans",Arial,sans-serif;
+  letter-spacing:.16em;margin-bottom:7px
+}
+.era-story-heading p{margin:0;color:var(--muted);font-size:.94rem;line-height:1.65}
+.era-place-card{margin:0 0 26px;scroll-margin-top:calc(var(--header-height) + 20px)}
+.place-detail-map-wrap{min-height:500px}
+.place-detail-map-preview{
+  min-height:500px;height:100%;width:100%;
+  display:block;border:0;pointer-events:auto;touch-action:pan-x pan-y;
+}
+.place-map-preview-label{pointer-events:none}
+.place-map-expand{z-index:5}
+.place-era-year{font-size:.7rem;color:#8a7047;line-height:1.4;text-align:right;max-width:55%}
+.place-detail-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.place-map-link{display:inline-flex;align-items:center}
+@media(max-width:900px){
+  .place-detail-map-wrap,.place-detail-map-preview{min-height:390px}
+}
+@media(max-width:760px){
+  .era-story-heading{padding:15px}
+  .place-era-year{max-width:48%;font-size:.64rem}
+  .place-detail-map-wrap,.place-detail-map-preview{min-height:340px}
+}
