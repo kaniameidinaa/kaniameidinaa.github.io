@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JELITA — Jelajah Lintas Sejarah Ibu Kota</title>
+<title>JELITA — Jelajah Lintas Sejarah Jakarta Pusat</title>
 
 <link rel="stylesheet" href="css/leaflet.css">
 <script src="js/leaflet.js"></script>
@@ -18,6 +18,7 @@
 <script src="data/Transjakarta_8.js"></script>
 <script src="data/StasiunKRL_9.js"></script>
 <script src="data/DestinasiSejarah.js"></script>
+<script src="../js/places.js"></script>
 
 <style>
 *{box-sizing:border-box}
@@ -430,6 +431,15 @@ body.preview-map .leaflet-marker-icon.selected-tourism-marker .custom-marker{
 /* Halaman Peta JELITA (Page 02) menampilkan tombol kembali ke Landing Page */
 body.page-two .back-btn{display:inline-flex!important}
 
+ .destination-popup-photo{display:block;width:100%;height:145px;object-fit:cover;border-radius:5px;margin:8px 0}.destination-popup-photo[hidden]{display:none}.tourism-popup p{line-height:1.5} body.preview-map .leaflet-control-zoom{margin-top:12px!important;margin-left:12px!important}
+
+/* Revisi 04: panel informasi dan layer berbagi ruang */
+#mapDataPanel{width:310px;max-height:calc(100% - 120px);padding:12px;background:#fffaf1;color:#38271f;overflow:auto}
+.jelita-tabs{display:flex;gap:5px;position:sticky;top:-12px;background:#fffaf1;padding:8px 0 12px;z-index:2}
+.jelita-tabs button{flex:1;border:1px solid #cdbb9f;background:#eee5d5;color:#493629;border-radius:7px;padding:10px 4px;font-weight:700;cursor:pointer}
+.jelita-tabs button[aria-selected=true]{background:#79543c;color:#fff}
+#destinationInfo h3{font-size:19px;line-height:1.25;margin:8px 0;color:#38271f}#destinationInfo p{font-size:13px;line-height:1.55;margin:9px 0;color:#49392d}#destinationInfo small{font-size:10px;display:block}#destinationInfo a{color:#79543c}#destinationInfo .destination-popup-photo{height:145px;margin:0 0 5px}.destination-era{font-size:11px;font-weight:800;color:#79543c;text-transform:uppercase;margin-top:12px}.destination-year{font-size:12px;font-weight:700;color:#79543c}.destination-address{border-bottom:1px solid #ded1bd;padding-bottom:9px}
+@media(max-width:900px){body:not(.preview-map) .tourism-sidebar{display:none}body:not(.preview-map) #mapDataPanel{top:auto;bottom:12px;left:8px;right:8px;width:auto;height:34vh;max-height:34vh}body:not(.preview-map) .map-tools{left:10px;top:150px}body:not(.preview-map) .legend-panel{display:none}body:not(.preview-map) .result-panel{left:8px;right:8px;top:150px;width:auto;max-width:none;max-height:25vh}}
 </style>
 </head>
 
@@ -440,7 +450,7 @@ body.page-two .back-btn{display:inline-flex!important}
  <header class="navbar">
   <div class="brand-icon"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#d8c5a5" stroke-width="1"/><path d="M24 4v5M24 39v5M4 24h5M39 24h5" stroke="#d8c5a5" stroke-width="1.5"/><path d="M24 10l13 9H11zM14 22h20M16 23v12M24 23v12M32 23v12M12 36h24M10 39h28" fill="none" stroke="#f2ebdd" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="16" r="2" fill="#c5a66a"/></svg></div>
   <div class="brand-text">
-   <b>JELITA — Jelajah Lintas Sejarah Ibu Kota</b>
+   <b>JELITA — Jelajah Lintas Sejarah Jakarta Pusat</b>
    <small>Visualisasi destinasi bersejarah, halte TransJakarta, stasiun MRT dan KRL, serta jaringan transportasi umum.</small>
   </div>
   <span class="nav-label">PETA INTERAKTIF</span>
@@ -448,7 +458,7 @@ body.page-two .back-btn{display:inline-flex!important}
 
  <section class="hero">
   <div>
-   <div class="eyebrow">JELAJAH LINTAS SEJARAH IBU KOTA</div>
+   <div class="eyebrow">JELAJAH LINTAS SEJARAH JAKARTA PUSAT</div>
    <h1>Menelusuri Jejak Sejarah Jakarta Pusat <em>dari masa kolonial hingga pascakemerdekaan</em></h1>
    <p>
    Jelajahi 15 destinasi bersejarah dari empat periode.
@@ -529,7 +539,7 @@ body.page-two .back-btn{display:inline-flex!important}
  </section>
 
  <footer class="footer">
-  <b>JELITA — JELAJAH LINTAS SEJARAH IBU KOTA</b><br>
+  <b>JELITA — JELAJAH LINTAS SEJARAH JAKARTA PUSAT</b><br>
   Informasi persebaran destinasi bersejarah dan akses transportasi umum.
  </footer>
 </section>
@@ -541,7 +551,7 @@ body.page-two .back-btn{display:inline-flex!important}
  <header class="map-header">
   <div class="map-brand-icon"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#d8c5a5" stroke-width="1"/><path d="M24 4v5M24 39v5M4 24h5M39 24h5" stroke="#d8c5a5" stroke-width="1.5"/><path d="M24 10l13 9H11zM14 22h20M16 23v12M24 23v12M32 23v12M12 36h24M10 39h28" fill="none" stroke="#f2ebdd" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="16" r="2" fill="#c5a66a"/></svg></div>
   <div class="map-heading">
-   <b>JELITA — Jelajah Lintas Sejarah Ibu Kota</b>
+   <b>JELITA — Jelajah Lintas Sejarah Jakarta Pusat</b>
    <small>Visualisasi destinasi bersejarah, jaringan transportasi umum, dan akses menuju tempat tujuan.</small>
   </div>
   <button class="back-btn" onclick="goHome()">⌂ Beranda</button>
@@ -599,7 +609,7 @@ body.page-two .back-btn{display:inline-flex!important}
 
  <!-- Panel layer dan basemap -->
  <aside class="panel" id="mapDataPanel">
-  <h3>Layer Peta</h3>
+  <div class="jelita-tabs" role="tablist" aria-label="Panel peta"><button id="infoTab" role="tab" aria-controls="destinationInfo" aria-selected="false" onclick="switchMapTab('info')">Destinasi</button><button id="layersTab" role="tab" aria-controls="layerContents" aria-selected="true" onclick="switchMapTab('layers')">Layer Peta</button></div><div id="destinationInfo" role="tabpanel" aria-labelledby="infoTab" hidden><p>Pilih titik destinasi pada peta untuk melihat informasi sejarah dan akses transportasi.</p></div><div id="layerContents" role="tabpanel" aria-labelledby="layersTab"><h3>Layer Peta</h3>
   <div class="layer-group-label">Periode Sejarah</div>
   <label class="layer-item"><input type="checkbox" id="toggleTourism" checked><span class="layer-symbol">🏛️</span> Destinasi bersejarah</label>
   <div class="layer-group-label" id="transportLayers">Titik Transportasi Umum</div>
@@ -635,7 +645,7 @@ body.page-two .back-btn{display:inline-flex!important}
   <p style="font-size:11px;line-height:1.5;color:#708292;margin:12px 0 0">
    Ekspor akan mengunduh setiap layer sebagai berkas GeoJSON terpisah.
   </p>
- </aside>
+ </div></aside>
 
  <!-- Hasil pencarian dan akses -->
  <aside class="result-panel" id="accessResult"></aside>
@@ -835,6 +845,13 @@ function popupContent(feature,layerType){
  let html='<div class="popup-title">'+escapeHTML(title)+'</div>';
  if(subtitle)html+='<div class="popup-subtitle">'+escapeHTML(subtitle)+'</div>';
  if(description)html+='<div class="popup-description">'+escapeHTML(description)+'</div>';
+ if(layerType==='tourism' && new URLSearchParams(location.search).get('preview')!=='1'){
+  const story=Object.values(window.JELITA_PLACES||{}).find(x=>(x.webgisName||x.name)===title);
+  if(story){
+   html+='<img class="destination-popup-photo" src="'+escapeHTML(story.image)+'" alt="'+escapeHTML(title)+'" onerror="this.hidden=true"><small>Foto: <a target="_blank" rel="noopener" href="'+escapeHTML(story.photoUrl)+'">'+escapeHTML(story.photo)+'</a></small>';
+   html+='<p><b>Timeline:</b> '+escapeHTML(story.year)+'</p><p><b>Riwayat singkat</b><br>'+escapeHTML(story.history)+'</p><p><b>Makna dalam sejarah kota</b><br>'+escapeHTML(story.meaning)+'</p><p><a target="_blank" rel="noopener" href="'+escapeHTML(story.source)+'">'+escapeHTML(story.sourceLabel)+'</a></p>';
+  }
+ }
  if(details)html+='<div class="popup-details">'+details+'</div>';
  if(layerType==='tourism')html+='<button type="button" class="popup-access" onclick="openSelectedAccess()">Lihat akses transportasi →</button>';
  return html;
@@ -872,7 +889,7 @@ function pointLayer(data,iconFunction,layerType){
    return L.marker(latlng,{icon:iconFunction(feature)});
   },
   onEachFeature:function(feature,layer){
-   layer.bindPopup(popupContent(feature,layerType),{
+   if(layerType!=='tourism')layer.bindPopup(popupContent(feature,layerType),{
     className:layerType==='tourism'?'tourism-popup':'',
     autoPan:false,keepInView:false,maxWidth:330
    });
@@ -884,6 +901,9 @@ function pointLayer(data,iconFunction,layerType){
      accessGeneration++;
      nearbyAccessLayer.clearLayers();
      closeResult();
+     map.closePopup();
+     focusDestination(currentDestination);
+     showDestinationInfo(feature);
     });
    }
   }
@@ -1004,8 +1024,8 @@ function selectDestinationByName(name){
  ensureDestinationVisible(feature);
  setSelectedTourism(feature);
  openMap();focusDestination(ll);
- if(!document.body.classList.contains('preview-map') || new URLSearchParams(window.location.search).get('interactive') === '1'){
-  tourismLayer.eachLayer(function(layer){if(layer.feature===feature&&layer.openPopup)layer.openPopup();});
+ if(!document.body.classList.contains('preview-map')){
+  showDestinationInfo(feature);
  }
  closeResult();
  nearbyAccessLayer.clearLayers();
@@ -1091,10 +1111,35 @@ map.on('popupclose',function(){
  if(selectedTourismFeature)tourismLayer.eachLayer(applySelectedTourismMarker);
 });
 
+function switchMapTab(tab){
+ const info=tab==='info';
+ document.getElementById('destinationInfo').hidden=!info;
+ document.getElementById('layerContents').hidden=info;
+ document.getElementById('infoTab').setAttribute('aria-selected',String(info));
+ document.getElementById('layersTab').setAttribute('aria-selected',String(!info));
+ if(!info){requestAnimationFrame(()=>{satellitePreview.invalidateSize();roadPreview.invalidateSize();});}
+}
+function showDestinationInfo(feature){
+ if(document.body.classList.contains('preview-map'))return;
+ const p=feature.properties,title=tourismName(feature);
+ const story=Object.values(window.JELITA_PLACES||{}).find(x=>(x.webgisName||x.name)===title);
+ const esc=escapeHTML;
+ const desc=story?(story.history.match(/[^.!?]+[.!?](?=\s|$)|[^.!?]+$/g)||[story.history]).slice(0,2).join(' ').trim():getField(p,['deskripsi','description','keterangan']);
+ const html=story?'<img class="destination-popup-photo" src="'+esc(story.image)+'" alt="'+esc(title)+'" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>Foto belum tersedia.</span><small><a href="'+esc(story.photoUrl)+'" target="_blank" rel="noopener">'+esc(story.photo)+'</a></small>':'';
+ document.getElementById('destinationInfo').innerHTML=html+'<div class="destination-era">'+esc(story?story.era:p.periode||'Wisata sejarah')+'</div><h3>'+esc(title)+'</h3>'+(story?'<div class="destination-year">'+esc(story.year)+'</div>':'')+'<p class="destination-address">'+esc(story?story.address:getField(p,['lokasi','alamat'])||'')+'</p><p>'+esc(desc||'Informasi belum tersedia.')+'</p>'+(story?'<p><a href="'+esc(story.source)+'" target="_blank" rel="noopener">Sumber sejarah ↗</a></p>':'')+'<button class="popup-access" onclick="openSelectedAccess()">Lihat akses transportasi →</button>';
+ switchMapTab('info');
+}
 function focusDestination(ll){
  map.stop();
  map.invalidateSize({pan:false});
  map.setView(ll,16,{animate:false});
+ if(document.body.classList.contains('preview-map'))return;
+ const b=map.getContainer().getBoundingClientRect(), h=document.querySelector('.map-header').getBoundingClientRect(), l=document.querySelector('.tourism-sidebar'), r=document.getElementById('mapDataPanel');
+ const mobile=window.innerWidth<=900;
+ const left=mobile?0:l.getBoundingClientRect().right-b.left;
+ const right=mobile?b.width:r.getBoundingClientRect().left-b.left;
+ const top=Math.max(0,h.bottom-b.top), bottom=mobile?r.getBoundingClientRect().top-b.top:b.height;
+ map.panBy([b.width/2-(left+right)/2,b.height/2-(top+bottom)/2],{animate:false});
 }
 function goHome(){
  const params=new URLSearchParams(window.location.search);
@@ -1125,6 +1170,8 @@ function ensureDestinationVisible(feature){
  if(!map.hasLayer(tourismLayer))tourismLayer.addTo(map);
 }
 function showAllTourism(){
+ document.getElementById('destinationInfo').innerHTML='<p>Pilih titik destinasi pada peta untuk melihat informasi sejarah dan akses transportasi.</p>';
+ setSelectedTourism(null);
  filterPeriod('');
  const bounds=tourismLayer.getBounds();
  if(bounds.isValid())map.fitBounds(bounds.pad(.08));
@@ -1722,6 +1769,8 @@ const jelitaPreviewMode = jelitaUrlParams.get('preview') === '1';
 if(jelitaUrlParams.get('page') === '2') document.body.classList.add('page-two');
 if(jelitaPreviewMode){
  document.body.classList.add('preview-map');
+ L.control.zoom({position:'topleft',zoomInTitle:'Perbesar peta',zoomOutTitle:'Perkecil peta'}).addTo(map);
+ window.addEventListener('message',function(e){if(e.source!==parent || (location.protocol!=='file:' && e.origin!==location.origin) || e.data?.type!=='jelita-focus')return;selectDestinationByName(e.data.destination);});
  // Mini-map tetap interaktif: bisa digeser, di-zoom, dan marker dipilih.
  // Scroll wheel dimatikan agar scrolling halaman cerita tetap lancar.
  map.scrollWheelZoom.disable();

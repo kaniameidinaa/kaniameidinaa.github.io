@@ -43,19 +43,6 @@ function renderPlaceCard(place, placeKey, sectionId) {
   const fullMapUrl = makeMapPageUrl(place, placeKey, sectionId);
   return `
     <article class="place-detail-card era-place-card" id="story-place-${escapeHTML(placeKey)}" data-place-key="${escapeHTML(placeKey)}">
-      <div class="place-detail-image-wrap place-detail-map-wrap">
-        <iframe class="place-detail-map-preview"
-          src="${escapeHTML(previewUrl.href)}"
-          title="Peta interaktif lokasi ${escapeHTML(place.name)}"
-          loading="lazy"
-          tabindex="0"
-          allow="geolocation"
-          aria-label="Peta interaktif lokasi ${escapeHTML(place.name)}"></iframe>
-        <div class="place-map-preview-label">
-          <span class="place-map-dot"></span> PETA INTERAKTIF · POI JELITA
-        </div>
-        <a class="place-map-expand" href="${escapeHTML(fullMapUrl)}">Buka WebGIS ↗</a>
-      </div>
       <div class="place-detail-content">
         <div class="place-detail-topline">
           <span class="place-era-label">${escapeHTML(place.era)}</span>
@@ -89,12 +76,30 @@ function renderAllEraStories() {
     const panel = section.querySelector(".place-detail-panel");
     const chips = [...section.querySelectorAll(".place-chip")];
     if (!panel || !chips.length) return;
-    const cards = chips.map((button) => {
-      const key = button.dataset.place;
-      const place = window.JELITA_PLACES?.[key];
-      return place ? renderPlaceCard(place, key, section.id) : "";
-    }).filter(Boolean).join("");
-    panel.insertAdjacentHTML("beforeend", cards);
+    const orders = {kolonial:['museum-nasional','taman-prasasti','gereja-katedral','pasar-baru','lapangan-banteng','istana-merdeka'],pascakemerdekaan:['istiqlal','gbk','monas','sarinah']};
+    const keys = orders[section.id] || chips.map(b=>b.dataset.place);
+    const cards = keys.map(key=>renderPlaceCard(window.JELITA_PLACES[key],key,section.id)).join('');
+    const first = window.JELITA_PLACES[keys[0]];
+    const url = new URL('webgis/index.html',location.href);
+    url.search = new URLSearchParams({embed:'1',preview:'1',interactive:'1',destination:first.webgisName||first.name});
+    panel.insertAdjacentHTML('beforeend', `<div class="era-scroll-grid"><aside class="era-sticky-map"><div class="era-map-title">${escapeHTML(first.name)}</div><iframe title="Peta interaktif ${escapeHTML(first.era)}" src="${escapeHTML(url.href)}" loading="lazy"></iframe><a class="era-map-link" href="${escapeHTML(makeMapPageUrl(first,keys[0],section.id))}">Buka WebGIS →</a></aside><div class="era-narratives">${cards}</div></div>`);
+    const frame=panel.querySelector('iframe');
+    let active=keys[0];
+    function send(){const place=window.JELITA_PLACES[active];frame.contentWindow?.postMessage({type:'jelita-focus',destination:place.webgisName||place.name},location.protocol==='file:'?'*':location.origin);}
+    frame.addEventListener('load',send);
+    function update(){
+      const cards=[...panel.querySelectorAll('.era-place-card')];
+      const line=innerHeight*.55;
+      if(panel.getBoundingClientRect().top>line || panel.getBoundingClientRect().bottom<line)return;
+      const card=cards.reduce((best,c)=>c.getBoundingClientRect().top<=line?c:best,cards[0]);
+      const key=card.dataset.placeKey;
+      if(key===active)return;
+      active=key; const place=window.JELITA_PLACES[key];
+      panel.querySelector('.era-map-title').textContent=place.name;
+      panel.querySelector('.era-map-link').href=makeMapPageUrl(place,key,section.id);
+      send();
+    }
+    window.addEventListener('scroll',update,{passive:true}); window.addEventListener('resize',update);
     panel.hidden = false;
     section.querySelector(".place-explorer")?.setAttribute("aria-hidden", "true");
   });
@@ -127,19 +132,15 @@ if ("IntersectionObserver" in window) {
   document.querySelectorAll(".era-place-card").forEach((card) => placeObserver.observe(card));
 }
 
-// Pautkan navigasi Peta ke lokasi cerita terakhir yang terlihat.
-const mapNavLink = [...navLinks].find((link) => /peta\.html/.test(link.getAttribute("href") || ""));
+// Buka peta umum; simpan posisi cerita hanya untuk navigasi kembali.
+const mapNavLink = document.querySelector(".preview-full-link");
 if (mapNavLink) {
   mapNavLink.addEventListener("click", (event) => {
     event.preventDefault();
     const url = new URL("peta.html", window.location.href);
     url.searchParams.set("returnTo", lastStorySection || "beranda");
     if (lastStoryPlace) {
-      const place = window.JELITA_PLACES?.[lastStoryPlace];
-      if (place) {
-        url.searchParams.set("destination", place.webgisName || place.name);
-        url.searchParams.set("placeKey", lastStoryPlace);
-      }
+      url.searchParams.set("placeKey", lastStoryPlace);
     }
     window.location.href = url.href;
   });
@@ -198,7 +199,7 @@ function renderStoryGalleries() {
     gallery.innerHTML = `
       <div class="gallery-heading">
         <div><span>ARSIP VISUAL / JELITA</span><h3>${escapeHTML(title)}</h3></div>
-        <span class="gallery-count">${keys.length.toString().padStart(2, "0")} LOKASI</span>
+        <span class="gallery-count">${keys.length} LOKASI</span>
       </div>
       <div class="gallery-grid">${cards}</div>`;
     gallery.querySelectorAll(".gallery-photo").forEach((img) => {

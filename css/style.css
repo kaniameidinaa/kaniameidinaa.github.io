@@ -525,3 +525,18 @@ h2 { font-size:clamp(2.4rem,4.7vw,5rem); }
   .place-era-year{max-width:48%;font-size:.64rem}
   .place-detail-map-wrap,.place-detail-map-preview{min-height:340px}
 }
+
+/* Revisi 03: satu peta hidup per era */
+.era-scroll-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px;align-items:start}
+.era-sticky-map{position:sticky;top:calc(var(--header-height) + 14px);background:#38271f;border:1px solid #d4c2a5;border-radius:5px;overflow:hidden;color:#f7f1e5}
+.era-map-title{padding:14px 18px;font-weight:700;font-family:var(--font-display)}
+.era-sticky-map iframe{display:block;width:100%;height:clamp(260px,calc(100vh - var(--header-height) - 125px),650px);border:0}
+.era-map-link,.preview-full-link{display:inline-block;padding:12px 18px;background:#79543c;color:#fff;text-decoration:none;font-weight:700}
+.era-map-link{display:block;text-align:center}
+.era-narratives .era-place-card{display:block;min-height:65vh}
+.map-preview-section{padding:55px 8vw;background:#f2ebdd;min-height:0}
+.map-preview-section iframe{display:block;width:100%;height:clamp(350px,65vh,650px);border:1px solid #d4c2a5;margin:24px 0 16px}
+@media(max-width:760px){.era-scroll-grid{display:block}.era-sticky-map{z-index:10;top:var(--header-height)}.era-sticky-map iframe{height:30vh;min-height:160px}.era-narratives .era-place-card{min-height:60vh}.era-map-title,.era-map-link{padding:7px 12px}.era-narratives .era-place-card{scroll-margin-top:calc(var(--header-height) + 35vh)}}
+
+/* Revisi 04: kontras instruksi */
+.era-story-heading{background:#e9dfcd}.era-story-heading span{color:#73532e}.era-story-heading p{color:#49392d}.split-section .era-story-heading{background:#3d2d23}.split-section .era-story-heading span{color:#e5c58b}.split-section .era-story-heading p{color:#fff5e5}
